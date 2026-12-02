@@ -1,0 +1,57 @@
+Implemented the parametric Gridfinity fastener organizer in this run directory.
+
+### Delivered
+
+- **17 bins**
+  - M2: 6/8, 10/12, 16/20 screws; nuts/washers
+  - M2.5: 6/8, 10/12, 16/20 screws; nuts/washers
+  - M3: 6/8, 10/12, 16/20 screws; nuts/washers
+  - M4: 8/12 and 16/20 screws; nuts/washers
+  - One spare S bin, one spare H bin
+- **One 5×4 baseplate**, exactly 210 × 168 × 5 mm, with 20 pockets and two intentionally empty front cells.
+- **STEP and binary STL for every bin and the baseplate**
+- `output/assembly.json` with per-part files and actual translations in millimetres
+- Parametric source:
+  - `output/source/gridfinity_fasteners.py`
+  - `output/source/build.py`
+  - `output/source/verify.py`
+- Measured results:
+  - `output/checks/measurements.json`
+  - `output/checks/verification.json`
+
+### Design decisions
+
+- Three reusable bodies rather than a large decorative tray:
+  - **S**: 41.5 × 41.5 mm, two screw-length compartments
+  - **H**: 41.5 × 41.5 mm, separate labelled NUT and WASH compartments
+  - **C**: 83.5 × 41.5 mm, two larger M4 screw compartments
+- Standard 42 mm Gridfinity pitch and 41.5 mm base envelopes.
+- Two-stage height system: 35 mm bodies for screw bins, 28 mm bodies for hardware bins. Standard 7 mm bases and stacking lips.
+- Front walls have 16 mm-wide finger-access dips, plus 10–12 mm floor coves, avoiding the “inaccessible little holes” problem.
+- Labels use the supplied Fillaprint font at a 5.88 mm minimum cap height, 7.56 mm for prominent labels. Front and top-readable labels are recessed 0.84 mm with 0.84 mm remaining backing.
+
+### Verification performed
+
+- Rebuilt all 17 bins and the baseplate.
+- Checked every exported STL with trimesh:
+  - all 18 STLs are watertight
+  - positive volumes
+  - correct grid envelopes
+  - 5×4 baseplate dimensions and 20 actual pocket voids
+  - no starter-layout cell collisions
+- Checked capacity against conservative ISO 4762, ISO 4032, and ISO 7089 envelopes:
+  - all 20-screw and 30-nut/washer targets fit by volume
+  - M4×20 screws are the tightest at about 48% fill
+- Checked front/top label geometry and open finger access.
+
+### Limitations requiring a physical test
+
+No printing, slicing, or physical fit testing was possible. In particular:
+
+- actual bin-to-baseplate sliding/seating tolerance
+- stacking security and whether neighbours lift together
+- finger clearance with real fingers and the largest M4 hardware
+- whether the Fillaprint recesses print cleanly with your exact extrusion width
+- whether the nominal 48% packing estimate feels too full for easy retrieval
+
+The C bin’s lip uses four explicit sections to avoid the non-rectangular sweep failure encountered during development.

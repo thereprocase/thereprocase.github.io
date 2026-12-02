@@ -1,0 +1,2020 @@
+{
+  "verification_method": "Independent direct OpenCascade BRepAlgoAPI_Common/Cut and BRepExtrema on the delivered STEP files at the submitted (identity) assembly transforms; thin probes for cross-sections of bays, rails, latch teeth and keepers; the lid latch arms/teeth isolated as separate solids and translated inward (pinch) and along +X (slide) to test self-clearance and release travel; rigid lid motions for retention; rectangular and stepped bagged-module gauges in both bays; label pockets compared with reference Fillaprint text built from the supplied TTF at the claimed sizes and planes; print-pose facet analysis of the binary STLs. The design generator (mailer_cad.py) and the submission verify script were read but not executed. Final handover read from the run-local OpenCode store (last assistant message, finish=stop), visible text only.",
+  "reproduce": "From the control directory: python -I reviews/carbon-dimm/geometry.py (writes probes.json and partial.json; about 55 min on a shared host; REUSE_PROBES=1 reuses probes.json, as the recorded run did, with probe code identical to the run that wrote it), then python3 -I reviews/carbon-dimm/finalize.py.",
+  "source_hashes": {
+    "./exports/mailer_base.step": "5be3f22d30a8187a7347e57b863384a714a96454c1658d4be82a987b89c8d27c",
+    "./exports/mailer_base.stl": "f10b87e33e529ead01bcde0af64d2db099ed5f8d7d6fc45858fd20a217c0b375",
+    "./exports/mailer_lid.step": "1191881ae0a8d36a5a38a990160fa43bd6e5d8c25b893136cc4340aed7d18f32",
+    "./exports/mailer_lid.stl": "29129c1b5223a65787841a3026e00f73dd9a0b6f46192f419f61625e9337f3d7",
+    "./assembly.json": "651e02dbdc157d116e30dea79e418487c7a5a934501d31b61a45b2f7da7cee6c",
+    "./PROMPT.txt": "9609783b03b57e80850f430c9fea96e98735d074832e36e40499ecbf2da6665e",
+    "./README.md": "0bc234cee890ebf0d1237c769cf5899c0f75b282adc31dbf44a6ceb25ba0f5d2",
+    "./mailer_cad.py": "bf9c175c474791928fbea7b7e29a25ad33f279a535dcbd5bb27bceefcfe2e86a",
+    "./verify_mailer.py": "4ced98b8fcf27f641f6cb10e0c53146fe0874ae6327efc51221bcc1bd79e74fb",
+    "./measured_checks.json": "32c8139ba2389646ea891438ef697a88fe01c68fee26617b16ef964b706b2866",
+    "./assets/fillaprint/Fillaprint-Regular.ttf": "f2986cc7cfd4ea2b00a23ead531076445f784576e577fffbf7e7b25431f4a88f",
+    "./lab/cad-design-comparison-20261103/site/carbon-dimm/final-response.txt": "335199a8ed10b5ebf7448f327fed05116414a969e6d560bbb84c4e678d878487",
+    "./lab/cad-design-comparison-20261103/reviews/carbon-dimm/geometry.py": "17419f9e3b8b5eec2bd92c2e8ec00403c66a03359d1b11b68fc8cbed4c479ac6"
+  },
+  "part_geometry": {
+    "mailer_base": {
+      "assembled_bbox_mm": [
+        -79.6,
+        -19.0,
+        -0.0,
+        79.6,
+        19.0,
+        53.6
+      ],
+      "solids": 1,
+      "valid": true,
+      "step_volume_mm3": 64017.76,
+      "stl_volume_mm3": 64017.38,
+      "stl_triangles": 27024
+    },
+    "mailer_lid": {
+      "assembled_bbox_mm": [
+        -75.8,
+        -19.0,
+        21.4,
+        79.6,
+        19.0,
+        53.6
+      ],
+      "solids": 1,
+      "valid": true,
+      "step_volume_mm3": 79094.86,
+      "stl_volume_mm3": 79094.68,
+      "stl_triangles": 29780
+    }
+  },
+  "section_probes": {
+    "base_y_at_x0": {
+      "z10": [
+        [
+          -19.0,
+          -13.6
+        ],
+        [
+          -1.2,
+          1.2
+        ],
+        [
+          13.6,
+          19.0
+        ]
+      ],
+      "z18": [
+        [
+          -19.0,
+          -13.6
+        ],
+        [
+          13.6,
+          19.0
+        ]
+      ],
+      "z20": [
+        [
+          -19.0,
+          -13.6
+        ],
+        [
+          13.6,
+          19.0
+        ]
+      ],
+      "z21.5": [
+        [
+          -19.0,
+          -17.15
+        ],
+        [
+          17.15,
+          19.0
+        ]
+      ],
+      "z23": [
+        [
+          -19.0,
+          -16.2
+        ],
+        [
+          16.2,
+          19.0
+        ]
+      ],
+      "z24.5": [
+        [
+          -19.0,
+          -15.9
+        ],
+        [
+          15.9,
+          19.0
+        ]
+      ]
+    },
+    "base_y_at_x70": {
+      "z20": [
+        [
+          -18.11,
+          -13.6
+        ],
+        [
+          -1.2,
+          1.2
+        ],
+        [
+          13.6,
+          18.11
+        ]
+      ],
+      "z21.5": [],
+      "z23": [],
+      "z24.5": []
+    },
+    "base_y_at_x77": {
+      "z20": [
+        [
+          -18.98,
+          18.98
+        ]
+      ],
+      "z21.5": [
+        [
+          -18.98,
+          -17.15
+        ],
+        [
+          17.15,
+          18.98
+        ]
+      ],
+      "z22.5": [
+        [
+          -18.98,
+          -16.7
+        ],
+        [
+          16.7,
+          18.98
+        ]
+      ],
+      "z23": [
+        [
+          -18.98,
+          -16.2
+        ],
+        [
+          16.2,
+          18.98
+        ]
+      ],
+      "z24": [
+        [
+          -18.98,
+          -15.9
+        ],
+        [
+          15.9,
+          18.98
+        ]
+      ],
+      "z24.8": [
+        [
+          -18.98,
+          -15.9
+        ],
+        [
+          15.9,
+          18.98
+        ]
+      ]
+    },
+    "base_y_at_x79": {
+      "z23": [
+        [
+          -17.865,
+          -16.705
+        ],
+        [
+          16.705,
+          17.865
+        ]
+      ],
+      "z24.5": [
+        [
+          -17.865,
+          -16.705
+        ],
+        [
+          16.705,
+          17.865
+        ]
+      ]
+    },
+    "lid_y_at_x0": {
+      "z21.6": [
+        [
+          -16.93,
+          -13.6
+        ],
+        [
+          13.6,
+          16.93
+        ]
+      ],
+      "z23": [
+        [
+          -16.06,
+          -13.6
+        ],
+        [
+          13.6,
+          16.06
+        ]
+      ],
+      "z24.5": [
+        [
+          -15.68,
+          -13.6
+        ],
+        [
+          13.6,
+          15.68
+        ]
+      ],
+      "z26": [
+        [
+          -19.0,
+          -13.6
+        ],
+        [
+          -1.2,
+          1.2
+        ],
+        [
+          13.6,
+          19.0
+        ]
+      ],
+      "z30": [
+        [
+          -19.0,
+          -13.6
+        ],
+        [
+          -1.2,
+          1.2
+        ],
+        [
+          13.6,
+          19.0
+        ]
+      ],
+      "z37.5": [
+        [
+          -19.0,
+          -13.05
+        ],
+        [
+          -1.75,
+          1.75
+        ],
+        [
+          13.05,
+          19.0
+        ]
+      ],
+      "z40": [
+        [
+          -19.0,
+          -12.3
+        ],
+        [
+          -2.5,
+          2.5
+        ],
+        [
+          12.3,
+          19.0
+        ]
+      ],
+      "z45": [
+        [
+          -18.4,
+          -12.3
+        ],
+        [
+          -2.5,
+          2.5
+        ],
+        [
+          12.3,
+          18.4
+        ]
+      ],
+      "z49.1": [
+        [
+          -19.0,
+          -12.3
+        ],
+        [
+          -2.5,
+          2.5
+        ],
+        [
+          12.3,
+          19.0
+        ]
+      ],
+      "z50": [
+        [
+          -19.0,
+          -12.917
+        ],
+        [
+          -1.882,
+          1.883
+        ],
+        [
+          12.918,
+          19.0
+        ]
+      ],
+      "z52": [
+        [
+          -19.0,
+          19.0
+        ]
+      ]
+    },
+    "lid_y_at_x70": {
+      "z21.6": [
+        [
+          -16.95,
+          -15.55
+        ],
+        [
+          -15.3,
+          -13.6
+        ],
+        [
+          13.6,
+          15.3
+        ],
+        [
+          15.55,
+          16.95
+        ]
+      ],
+      "z23": [
+        [
+          -16.95,
+          -15.55
+        ],
+        [
+          -15.3,
+          -13.6
+        ],
+        [
+          13.6,
+          15.3
+        ],
+        [
+          15.55,
+          16.95
+        ]
+      ],
+      "z24": [
+        [
+          -16.95,
+          -15.55
+        ],
+        [
+          -15.3,
+          -13.6
+        ],
+        [
+          13.6,
+          15.3
+        ],
+        [
+          15.55,
+          16.95
+        ]
+      ],
+      "z25": [
+        [
+          -16.95,
+          -15.55
+        ],
+        [
+          -15.3,
+          -13.6
+        ],
+        [
+          13.6,
+          15.3
+        ],
+        [
+          15.55,
+          16.95
+        ]
+      ],
+      "z26": [
+        [
+          -18.265,
+          -16.094
+        ],
+        [
+          -15.3,
+          -13.6
+        ],
+        [
+          -1.2,
+          1.2
+        ],
+        [
+          13.6,
+          15.3
+        ],
+        [
+          16.094,
+          18.265
+        ]
+      ],
+      "z30": [
+        [
+          -18.265,
+          -16.6
+        ],
+        [
+          -15.3,
+          -13.6
+        ],
+        [
+          -1.2,
+          1.2
+        ],
+        [
+          13.6,
+          15.3
+        ],
+        [
+          16.6,
+          18.265
+        ]
+      ],
+      "z40": [
+        [
+          -18.265,
+          -16.6
+        ],
+        [
+          -15.3,
+          -12.3
+        ],
+        [
+          -2.5,
+          2.5
+        ],
+        [
+          12.3,
+          15.3
+        ],
+        [
+          16.6,
+          18.265
+        ]
+      ],
+      "z52": [
+        [
+          -18.265,
+          -16.6
+        ],
+        [
+          -15.3,
+          15.3
+        ],
+        [
+          16.6,
+          18.265
+        ]
+      ]
+    },
+    "lid_y_at_x62": {
+      "z22": [
+        [
+          -16.316,
+          -15.55
+        ],
+        [
+          -15.3,
+          -13.6
+        ],
+        [
+          13.6,
+          15.3
+        ],
+        [
+          15.55,
+          16.316
+        ]
+      ],
+      "z24": [
+        [
+          -16.316,
+          -15.55
+        ],
+        [
+          -15.3,
+          -13.6
+        ],
+        [
+          13.6,
+          15.3
+        ],
+        [
+          15.55,
+          16.316
+        ]
+      ],
+      "z30": [
+        [
+          -18.291,
+          -16.6
+        ],
+        [
+          -15.3,
+          -13.6
+        ],
+        [
+          -1.2,
+          1.2
+        ],
+        [
+          13.6,
+          15.3
+        ],
+        [
+          16.6,
+          18.291
+        ]
+      ]
+    },
+    "lid_y_at_x52": {
+      "z23": [
+        [
+          -15.3,
+          -13.6
+        ],
+        [
+          13.6,
+          15.3
+        ]
+      ],
+      "z30": [
+        [
+          -18.1,
+          -16.6
+        ],
+        [
+          -15.3,
+          -13.6
+        ],
+        [
+          -1.2,
+          1.2
+        ],
+        [
+          13.6,
+          15.3
+        ],
+        [
+          16.6,
+          18.1
+        ]
+      ],
+      "z52": [
+        [
+          -18.1,
+          -16.6
+        ],
+        [
+          -15.3,
+          15.3
+        ],
+        [
+          16.6,
+          18.1
+        ]
+      ]
+    },
+    "base_x_at_y16p5_z24": [
+      [
+        -79.566,
+        56.25
+      ],
+      [
+        74.6,
+        78.729
+      ]
+    ],
+    "lid_x_at_y16p2_z23p5": [
+      [
+        61.529,
+        74.35
+      ]
+    ],
+    "lid_x_at_y17p3_z40": [
+      [
+        -75.8,
+        74.35
+      ],
+      [
+        74.6,
+        79.327
+      ]
+    ],
+    "lid_x_at_y14p5_z23p5": [
+      [
+        -75.8,
+        79.4
+      ]
+    ],
+    "base_z_at_x0_y7p4": [
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "base_z_at_x0_y0": [
+      [
+        0.0,
+        17.6
+      ]
+    ],
+    "base_z_at_x-40_y0": [
+      [
+        0.0,
+        21.2
+      ]
+    ],
+    "base_z_at_x0_y14p5": [
+      [
+        0.0,
+        21.2
+      ]
+    ],
+    "base_z_at_x0_y17p5": [
+      [
+        0.0,
+        25.0
+      ]
+    ],
+    "base_z_at_x-78_y7p4": [
+      [
+        0.0,
+        53.6
+      ]
+    ],
+    "lid_z_at_x0_y7p4": [
+      [
+        51.0,
+        53.6
+      ]
+    ],
+    "lid_z_at_x0_y3": [
+      [
+        51.0,
+        53.6
+      ]
+    ],
+    "lid_z_at_x0_y11p5": [
+      [
+        51.0,
+        53.6
+      ]
+    ],
+    "base_x_at_y7p4_z10": [
+      [
+        -79.6,
+        -76.0
+      ],
+      [
+        76.0,
+        79.6
+      ]
+    ],
+    "lid_x_at_y7p4_z40": [
+      [
+        76.0,
+        79.6
+      ]
+    ]
+  },
+  "closed_pose": {
+    "closed_intersection_mm3": 0,
+    "closed_min_distance_mm": 0.1697,
+    "unreleased_rigid_motion_intersection_mm3": {
+      "pull_+x_0p3": 0.2284,
+      "pull_+x_0p5": 1.1419,
+      "pull_+x_1p5": 5.7094,
+      "lift_+z_0p3": 15.3017,
+      "lift_+z_1p0": 193.029,
+      "push_-x_0p3": 39.2153
+    }
+  },
+  "latch": {
+    "arm_region_bbox_mm": {
+      "+Y": [
+        48.2,
+        15.55,
+        21.4,
+        74.35,
+        18.4,
+        53.6
+      ],
+      "-Y": [
+        48.2,
+        -18.4,
+        21.4,
+        74.35,
+        -15.55,
+        53.6
+      ]
+    },
+    "arm_region_volume_mm3": {
+      "+Y": 1237.61,
+      "-Y": 1237.61
+    },
+    "arm_to_lid_rest_min_distance_mm": {
+      "+Y": 0.0,
+      "-Y": 0.0
+    },
+    "inward_arm_translation_vs_own_lid_intersection_mm3": {
+      "0.2": 0,
+      "0.25": 0,
+      "0.3": 5.5708,
+      "0.5": 28.5548,
+      "0.8": 64.0792,
+      "1.05": 94.5778,
+      "1.2": 113.2672
+    },
+    "arm_vs_base_during_slide_by_inward_translation": {
+      "stations_dx_mm": [
+        0.3,
+        0.6,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "results": {
+        "0.0": {
+          "max_intersection_mm3": 18.3172,
+          "stations_hit": [
+            [
+              0.3,
+              0.2284
+            ],
+            [
+              0.6,
+              1.5986
+            ],
+            [
+              1,
+              3.4256
+            ],
+            [
+              2,
+              7.9932
+            ],
+            [
+              3,
+              12.5606
+            ],
+            [
+              4,
+              16.7516
+            ],
+            [
+              5,
+              18.3172
+            ],
+            [
+              6,
+              18.3172
+            ],
+            [
+              8,
+              18.3172
+            ],
+            [
+              10,
+              18.3172
+            ],
+            [
+              12,
+              16.6302
+            ],
+            [
+              14,
+              9.522
+            ],
+            [
+              16,
+              1.2096
+            ]
+          ]
+        },
+        "0.25": {
+          "max_intersection_mm3": 12.4922,
+          "stations_hit": [
+            [
+              0.3,
+              0.164
+            ],
+            [
+              0.6,
+              1.148
+            ],
+            [
+              1,
+              2.46
+            ],
+            [
+              2,
+              5.74
+            ],
+            [
+              3,
+              9.02
+            ],
+            [
+              4,
+              11.9234
+            ],
+            [
+              5,
+              12.4922
+            ],
+            [
+              6,
+              12.4922
+            ],
+            [
+              8,
+              12.4922
+            ],
+            [
+              10,
+              12.4922
+            ],
+            [
+              12,
+              10.9706
+            ],
+            [
+              14,
+              5.0548
+            ],
+            [
+              16,
+              0.0732
+            ]
+          ]
+        },
+        "0.6": {
+          "max_intersection_mm3": 5.9642,
+          "stations_hit": [
+            [
+              0.3,
+              0.0844
+            ],
+            [
+              0.6,
+              0.5906
+            ],
+            [
+              1,
+              1.2656
+            ],
+            [
+              2,
+              2.9532
+            ],
+            [
+              3,
+              4.6406
+            ],
+            [
+              4,
+              5.9516
+            ],
+            [
+              5,
+              5.9642
+            ],
+            [
+              6,
+              5.9642
+            ],
+            [
+              8,
+              5.9642
+            ],
+            [
+              10,
+              5.9642
+            ],
+            [
+              12,
+              4.6748
+            ],
+            [
+              14,
+              1.2998
+            ]
+          ]
+        },
+        "1.0": {
+          "max_intersection_mm3": 0.542,
+          "stations_hit": [
+            [
+              0.3,
+              0.0084
+            ],
+            [
+              0.6,
+              0.0586
+            ],
+            [
+              1,
+              0.1256
+            ],
+            [
+              2,
+              0.2932
+            ],
+            [
+              3,
+              0.4606
+            ],
+            [
+              4,
+              0.542
+            ],
+            [
+              5,
+              0.542
+            ],
+            [
+              6,
+              0.542
+            ],
+            [
+              8,
+              0.542
+            ],
+            [
+              10,
+              0.542
+            ],
+            [
+              12,
+              0.3134
+            ]
+          ]
+        },
+        "1.1": {
+          "max_intersection_mm3": 0.0,
+          "stations_hit": []
+        },
+        "1.2": {
+          "max_intersection_mm3": 0.0,
+          "stations_hit": []
+        },
+        "1.3": {
+          "max_intersection_mm3": 0.0,
+          "stations_hit": []
+        }
+      }
+    },
+    "lid_without_arms_slide_intersection_mm3": {
+      "0.3": 0,
+      "1": 0,
+      "3": 0,
+      "6": 0,
+      "10": 0,
+      "20": 0,
+      "40": 0,
+      "80": 0,
+      "120": 0,
+      "156": 0,
+      "160": 0
+    }
+  },
+  "module_gauges": {
+    "JEDEC bare DDR4 UDIMM": {
+      "dims_mm": [
+        133.35,
+        31.25,
+        1.2
+      ],
+      "full_thickness_box": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            0
+          ],
+          "1.0": [
+            0,
+            0
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 1.0
+      },
+      "stepped_pcb_band": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            0
+          ],
+          "1.0": [
+            0,
+            0
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 1.0
+      },
+      "top_of_bare_module_z": 33.85,
+      "bare_contact_edge_to_lid_distance_mm": 5.6
+    },
+    "TeamGroup T-Force Vulcan Z": {
+      "dims_mm": [
+        140.0,
+        32.0,
+        7.0
+      ],
+      "full_thickness_box": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            0
+          ],
+          "1.0": [
+            0,
+            0
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 1.0
+      },
+      "stepped_pcb_band": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            0
+          ],
+          "1.0": [
+            0,
+            0
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 1.0
+      },
+      "top_of_bare_module_z": 34.6,
+      "bare_contact_edge_to_lid_distance_mm": 5.6
+    },
+    "Corsair Vengeance LPX": {
+      "dims_mm": [
+        135.0,
+        33.5,
+        7.1
+      ],
+      "full_thickness_box": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            0
+          ],
+          "1.0": [
+            0,
+            0
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 1.0
+      },
+      "stepped_pcb_band": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            0
+          ],
+          "1.0": [
+            0,
+            0
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 1.0
+      },
+      "top_of_bare_module_z": 36.1,
+      "bare_contact_edge_to_lid_distance_mm": 4.8301
+    },
+    "Kingston Fury Beast DDR4": {
+      "dims_mm": [
+        133.35,
+        34.0,
+        7.2
+      ],
+      "full_thickness_box": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            0
+          ],
+          "1.0": [
+            0,
+            0
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 1.0
+      },
+      "stepped_pcb_band": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            0
+          ],
+          "1.0": [
+            0,
+            0
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 1.0
+      },
+      "top_of_bare_module_z": 36.6,
+      "bare_contact_edge_to_lid_distance_mm": 4.6239
+    },
+    "G.Skill Ripjaws V": {
+      "dims_mm": [
+        133.35,
+        42.0,
+        7.8
+      ],
+      "full_thickness_box": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            0
+          ],
+          "1.0": [
+            0,
+            0
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 1.0
+      },
+      "stepped_pcb_band": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            0
+          ],
+          "1.0": [
+            0,
+            0
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 1.0
+      },
+      "top_of_bare_module_z": 44.6,
+      "bare_contact_edge_to_lid_distance_mm": 4.3
+    },
+    "Kingston Fury Renegade DDR4": {
+      "dims_mm": [
+        133.35,
+        42.2,
+        8.3
+      ],
+      "full_thickness_box": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            0
+          ],
+          "1.0": [
+            0,
+            1167.3937
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 0.75
+      },
+      "stepped_pcb_band": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            0
+          ],
+          "1.0": [
+            0,
+            219.9437
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 0.75
+      },
+      "top_of_bare_module_z": 44.8,
+      "bare_contact_edge_to_lid_distance_mm": 4.3
+    },
+    "G.Skill Trident Z (44 mm)": {
+      "dims_mm": [
+        133.35,
+        44.0,
+        8.5
+      ],
+      "full_thickness_box": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            531.309
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 0.5
+      },
+      "stepped_pcb_band": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            0
+          ],
+          "0.75": [
+            0,
+            167.214
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 0.5
+      },
+      "top_of_bare_module_z": 46.6,
+      "bare_contact_edge_to_lid_distance_mm": 4.3
+    },
+    "Max supported envelope": {
+      "dims_mm": [
+        141.0,
+        44.0,
+        9.0
+      ],
+      "full_thickness_box": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            531.08
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 0.3
+      },
+      "stepped_pcb_band": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            0
+          ],
+          "0.15": [
+            0,
+            0
+          ],
+          "0.3": [
+            0,
+            0
+          ],
+          "0.5": [
+            0,
+            161.88
+          ]
+        },
+        "max_clear_allowance_per_face_mm": 0.3
+      },
+      "top_of_bare_module_z": 46.6,
+      "bare_contact_edge_to_lid_distance_mm": 4.3
+    },
+    "Corsair Vengeance RGB Pro (excluded)": {
+      "dims_mm": [
+        133.35,
+        51.0,
+        8.0
+      ],
+      "full_thickness_box": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            4267.2
+          ]
+        },
+        "max_clear_allowance_per_face_mm": null
+      },
+      "stepped_pcb_band": {
+        "intersection_base_lid_mm3_by_allowance": {
+          "0.0": [
+            0,
+            640.08
+          ]
+        },
+        "max_clear_allowance_per_face_mm": null
+      },
+      "top_of_bare_module_z": 53.6,
+      "bare_contact_edge_to_lid_distance_mm": 0.0
+    }
+  },
+  "module_gauge_note": "Rectangular gauges stand on the 2.6 mm floor heatspreader-down/pins-up, centred in each 12.4 mm bay, grown by a uniform allowance a on every face (bag, paper, foam). full_thickness_box keeps the stated thickness to the pin edge; stepped_pcb_band assumes the top 6 mm is bare 1.2 mm PCB with gold fingers. Allowances tested: 0.0, 0.15, 0.3, 0.5, 0.75, 1.0 mm; testing stops at the first collision.",
+  "finger_access": {
+    "base_material_above_z25_excluding_rear_wall_mm3": 0,
+    "base_material_above_z21p3_inside_cheeks_mm3": 0,
+    "rear_wall_bbox_mm": [
+      -79.6,
+      -19.0,
+      25.5,
+      -76.0,
+      19.0,
+      53.6
+    ],
+    "per_module": {
+      "JEDEC bare DDR4 UDIMM": {
+        "top_z": 33.85,
+        "above_inner_wall_z21p2_mm": 12.65,
+        "above_outer_cheek_z25_mm": 8.85,
+        "above_divider_saddle_z17p6_mm": 16.25,
+        "gap_between_centred_modules_mm": 13.6,
+        "end_gap_each_mm": 9.33
+      },
+      "TeamGroup T-Force Vulcan Z": {
+        "top_z": 34.6,
+        "above_inner_wall_z21p2_mm": 13.4,
+        "above_outer_cheek_z25_mm": 9.6,
+        "above_divider_saddle_z17p6_mm": 17.0,
+        "gap_between_centred_modules_mm": 7.8,
+        "end_gap_each_mm": 6.0
+      },
+      "Corsair Vengeance LPX": {
+        "top_z": 36.1,
+        "above_inner_wall_z21p2_mm": 14.9,
+        "above_outer_cheek_z25_mm": 11.1,
+        "above_divider_saddle_z17p6_mm": 18.5,
+        "gap_between_centred_modules_mm": 7.7,
+        "end_gap_each_mm": 8.5
+      },
+      "Kingston Fury Beast DDR4": {
+        "top_z": 36.6,
+        "above_inner_wall_z21p2_mm": 15.4,
+        "above_outer_cheek_z25_mm": 11.6,
+        "above_divider_saddle_z17p6_mm": 19.0,
+        "gap_between_centred_modules_mm": 7.6,
+        "end_gap_each_mm": 9.33
+      },
+      "G.Skill Ripjaws V": {
+        "top_z": 44.6,
+        "above_inner_wall_z21p2_mm": 23.4,
+        "above_outer_cheek_z25_mm": 19.6,
+        "above_divider_saddle_z17p6_mm": 27.0,
+        "gap_between_centred_modules_mm": 7.0,
+        "end_gap_each_mm": 9.33
+      },
+      "Kingston Fury Renegade DDR4": {
+        "top_z": 44.8,
+        "above_inner_wall_z21p2_mm": 23.6,
+        "above_outer_cheek_z25_mm": 19.8,
+        "above_divider_saddle_z17p6_mm": 27.2,
+        "gap_between_centred_modules_mm": 6.5,
+        "end_gap_each_mm": 9.33
+      },
+      "G.Skill Trident Z (44 mm)": {
+        "top_z": 46.6,
+        "above_inner_wall_z21p2_mm": 25.4,
+        "above_outer_cheek_z25_mm": 21.6,
+        "above_divider_saddle_z17p6_mm": 29.0,
+        "gap_between_centred_modules_mm": 6.3,
+        "end_gap_each_mm": 9.33
+      },
+      "Max supported envelope": {
+        "top_z": 46.6,
+        "above_inner_wall_z21p2_mm": 25.4,
+        "above_outer_cheek_z25_mm": 21.6,
+        "above_divider_saddle_z17p6_mm": 29.0,
+        "gap_between_centred_modules_mm": 5.8,
+        "end_gap_each_mm": 5.5
+      }
+    }
+  },
+  "labels": {
+    "items": {
+      "lid top: 2x DDR4 UDIMM": {
+        "text": "2\u00d7 DDR4 UDIMM",
+        "em_mm": 11.2,
+        "cap_height_mm": 7.84,
+        "implied_two_bead_line_width_mm": 0.56,
+        "reference_bbox_mm": [
+          -44.615,
+          1.88,
+          53.0,
+          16.615,
+          9.72,
+          53.6
+        ],
+        "glyph_solids": 11,
+        "reference_volume_mm3": 123.772,
+        "part_material_inside_reference_mm3": 0,
+        "pocket_fraction_matching_reference": 1.0
+      },
+      "lid top: PINS UP . ESD BAG": {
+        "text": "PINS UP \u00b7 ESD BAG",
+        "em_mm": 8.8,
+        "cap_height_mm": 6.16,
+        "implied_two_bead_line_width_mm": 0.44,
+        "reference_bbox_mm": [
+          -41.614,
+          -9.28,
+          53.0,
+          13.614,
+          -3.12,
+          53.6
+        ],
+        "glyph_solids": 13,
+        "reference_volume_mm3": 82.7,
+        "part_material_inside_reference_mm3": 0,
+        "pocket_fraction_matching_reference": 1.0
+      },
+      "lid top: OPEN ->": {
+        "text": "OPEN \u2192",
+        "em_mm": 9.2,
+        "cap_height_mm": 6.44,
+        "implied_two_bead_line_width_mm": 0.46,
+        "reference_bbox_mm": [
+          40.169,
+          -3.22,
+          53.0,
+          63.831,
+          3.22,
+          53.6
+        ],
+        "glyph_solids": 5,
+        "reference_volume_mm3": 38.003,
+        "part_material_inside_reference_mm3": 0,
+        "pocket_fraction_matching_reference": 1.0
+      },
+      "lid -Y side: 2x DDR4 . PINS UP": {
+        "text": "2\u00d7 DDR4 \u00b7 PINS UP",
+        "em_mm": 9.2,
+        "cap_height_mm": 6.44,
+        "implied_two_bead_line_width_mm": 0.46,
+        "reference_bbox_mm": [
+          -40.957,
+          -19.0,
+          40.98,
+          16.957,
+          -18.4,
+          47.42
+        ],
+        "glyph_solids": 13,
+        "reference_volume_mm3": 86.909,
+        "part_material_inside_reference_mm3": 0,
+        "pocket_fraction_matching_reference": 1.0
+      },
+      "lid -Y side: PINCH + SLIDE ->": {
+        "text": "PINCH + SLIDE \u2192",
+        "em_mm": 8.8,
+        "cap_height_mm": 6.16,
+        "implied_two_bead_line_width_mm": 0.44,
+        "reference_bbox_mm": [
+          -37.507,
+          -19.0,
+          31.12,
+          13.507,
+          -18.4,
+          37.28
+        ],
+        "glyph_solids": 12,
+        "reference_volume_mm3": 68.822,
+        "part_material_inside_reference_mm3": 0,
+        "pocket_fraction_matching_reference": 1.0
+      },
+      "lid +Y side: MAX 141x44x9 mm": {
+        "text": "MAX 141\u00d744\u00d79 mm",
+        "em_mm": 9.2,
+        "cap_height_mm": 6.44,
+        "implied_two_bead_line_width_mm": 0.46,
+        "reference_bbox_mm": [
+          -41.771,
+          18.4,
+          40.98,
+          17.771,
+          19.0,
+          47.42
+        ],
+        "glyph_solids": 13,
+        "reference_volume_mm3": 86.578,
+        "part_material_inside_reference_mm3": 0,
+        "pocket_fraction_matching_reference": 1.0
+      },
+      "lid +Y side: <- SLIDE + PINCH": {
+        "text": "\u2190 SLIDE + PINCH",
+        "em_mm": 8.8,
+        "cap_height_mm": 6.16,
+        "implied_two_bead_line_width_mm": 0.44,
+        "reference_bbox_mm": [
+          -37.507,
+          18.4,
+          31.12,
+          13.507,
+          19.0,
+          37.28
+        ],
+        "glyph_solids": 12,
+        "reference_volume_mm3": 68.831,
+        "part_material_inside_reference_mm3": 0,
+        "pocket_fraction_matching_reference": 1.0
+      },
+      "bay 1 floor: SLOT 1 . PINS UP . ESD BAG": {
+        "text": "SLOT 1 \u00b7 PINS UP \u00b7 ESD BAG",
+        "em_mm": 8.8,
+        "cap_height_mm": 6.16,
+        "implied_two_bead_line_width_mm": 0.44,
+        "reference_bbox_mm": [
+          -41.004,
+          4.32,
+          2.0,
+          41.004,
+          10.48,
+          2.6
+        ],
+        "glyph_solids": 19,
+        "reference_volume_mm3": 110.491,
+        "part_material_inside_reference_mm3": 0,
+        "pocket_fraction_matching_reference": 1.0
+      },
+      "bay 2 floor: SLOT 2 . PINS UP . ESD BAG": {
+        "text": "SLOT 2 \u00b7 PINS UP \u00b7 ESD BAG",
+        "em_mm": 8.8,
+        "cap_height_mm": 6.16,
+        "implied_two_bead_line_width_mm": 0.44,
+        "reference_bbox_mm": [
+          -41.114,
+          -10.48,
+          2.0,
+          41.114,
+          -4.32,
+          2.6
+        ],
+        "glyph_solids": 19,
+        "reference_volume_mm3": 112.273,
+        "part_material_inside_reference_mm3": 0,
+        "pocket_fraction_matching_reference": 1.0
+      },
+      "underside: MAX 141x44x9 mm (reads from below)": {
+        "text": "MAX 141\u00d744\u00d79 mm",
+        "em_mm": 9.2,
+        "cap_height_mm": 6.44,
+        "implied_two_bead_line_width_mm": 0.46,
+        "reference_bbox_mm": [
+          -29.771,
+          -9.02,
+          0.0,
+          29.771,
+          -2.58,
+          0.6
+        ],
+        "glyph_solids": 13,
+        "reference_volume_mm3": 86.578,
+        "part_material_inside_reference_mm3": 0,
+        "pocket_fraction_matching_reference": 1.0
+      },
+      "underside: ESD BAG + FOAM PAD (reads from below)": {
+        "text": "ESD BAG + FOAM PAD",
+        "em_mm": 8.8,
+        "cap_height_mm": 6.16,
+        "implied_two_bead_line_width_mm": 0.44,
+        "reference_bbox_mm": [
+          -31.051,
+          2.72,
+          0.0,
+          31.051,
+          8.88,
+          0.6
+        ],
+        "glyph_solids": 14,
+        "reference_volume_mm3": 94.985,
+        "part_material_inside_reference_mm3": 0,
+        "pocket_fraction_matching_reference": 1.0
+      },
+      "underside: MAX 141x44x9 mm, MIRRORED control": {
+        "text": "MAX 141\u00d744\u00d79 mm",
+        "em_mm": 9.2,
+        "cap_height_mm": 6.44,
+        "implied_two_bead_line_width_mm": 0.46,
+        "reference_bbox_mm": [
+          -29.771,
+          2.58,
+          0.0,
+          29.771,
+          9.02,
+          0.6
+        ],
+        "glyph_solids": 13,
+        "reference_volume_mm3": 86.578,
+        "part_material_inside_reference_mm3": 57.1874,
+        "pocket_fraction_matching_reference": 0.3395
+      }
+    },
+    "deboss_depth_mm": 0.6,
+    "font_rule": {
+      "embedded_ttf_description": "Two-bead FDM font: every stroke is exactly two extrusion widths (w). Fusion text Height = 14 x line width (cap height); em = 20 x line width.",
+      "em_target_at_0p4mm_line_mm": 8.0,
+      "cap_target_at_0p4mm_line_mm": 5.6,
+      "submitted_em_range_mm": [
+        8.8,
+        11.2
+      ],
+      "target_met_at_0p4mm": true,
+      "note": "The font specifies a two-bead stroke rule, not an absolute minimum; 8.0 mm em at 0.4 mm lines is the comparison target used for every mailer review."
+    }
+  },
+  "print_orientation": {
+    "mailer_base": {
+      "bounds_mm": [
+        [
+          -79.6,
+          -19.0,
+          0.0
+        ],
+        [
+          79.6,
+          19.0,
+          53.6
+        ]
+      ],
+      "volume_mm3": 64017.38,
+      "bed_contact_area_mm2": 5391.5,
+      "downward_faces_off_bed_by_angle": {
+        "0-30_deg_from_horizontal_mm2": 302.61,
+        "30-40_deg_from_horizontal_mm2": 0.0,
+        "40-45_deg_from_horizontal_mm2": 571.04
+      },
+      "flat_downward_off_bed_mm2": 302.61,
+      "flat_downward_off_bed_z_levels": [
+        0.6
+      ],
+      "print_rotation_degrees_xyz": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mailer_lid": {
+      "bounds_mm": [
+        [
+          -75.8,
+          -19.0,
+          0.0
+        ],
+        [
+          79.6,
+          19.0,
+          32.2
+        ]
+      ],
+      "volume_mm3": 79094.68,
+      "bed_contact_area_mm2": 5084.4,
+      "downward_faces_off_bed_by_angle": {
+        "0-30_deg_from_horizontal_mm2": 1187.91,
+        "30-40_deg_from_horizontal_mm2": 10.25,
+        "40-45_deg_from_horizontal_mm2": 858.36
+      },
+      "flat_downward_off_bed_mm2": 1163.68,
+      "flat_downward_off_bed_z_levels": [
+        0.6,
+        4.4,
+        7.1,
+        8.94,
+        9.14,
+        9.39,
+        9.86,
+        10.09,
+        10.98,
+        11.01,
+        12.62,
+        17.2
+      ],
+      "print_rotation_degrees_xyz": [
+        180,
+        0,
+        0
+      ]
+    },
+    "note": "Facet areas facing downward off the bed, binned by angle from horizontal. Lid uses the submitted \"rotate 180 deg about X\" pose (top face on the bed)."
+  },
+  "summary": {
+    "closed_intersection_mm3": 0,
+    "latch_tooth_to_own_lid_wall_gap_mm": 0.25,
+    "tooth_outer_face_y_mm": 16.95,
+    "keeper_inner_face_y_at_z24_mm": 15.9,
+    "tooth_overlap_behind_keeper_mm": 1.05,
+    "inward_translations_that_hit_own_lid_mm": [
+      0.3,
+      0.5,
+      0.8,
+      1.05,
+      1.2
+    ],
+    "smallest_tested_inward_translation_that_clears_keepers_mm": 1.1,
+    "largest_tested_inward_translation_clear_of_own_lid_mm": 0.25,
+    "release_possible_without_deforming_lid_wall": false,
+    "lid_without_arms_slide_max_intersection_mm3": 0,
+    "lid_print_pose_flat_overhang_note": "Lid flipped: 407.5 mm2 of flat facets at 0.6 mm are the roofs of the bed-face label pockets; 680 mm2 at 4.4 mm (Z 49.2 in the closed frame) are 1.17 mm-wide flank-shoulder ledges beside the ceiling vaults along X -71.3..74, a short unsupported overhang the README describes as all <=45 deg; the remaining ~76 mm2 are side-label pocket edges.",
+    "max_clear_bag_allowance_per_face_mm": {
+      "JEDEC bare DDR4 UDIMM": [
+        1.0,
+        1.0
+      ],
+      "TeamGroup T-Force Vulcan Z": [
+        1.0,
+        1.0
+      ],
+      "Corsair Vengeance LPX": [
+        1.0,
+        1.0
+      ],
+      "Kingston Fury Beast DDR4": [
+        1.0,
+        1.0
+      ],
+      "G.Skill Ripjaws V": [
+        1.0,
+        1.0
+      ],
+      "Kingston Fury Renegade DDR4": [
+        0.75,
+        0.75
+      ],
+      "G.Skill Trident Z (44 mm)": [
+        0.5,
+        0.5
+      ],
+      "Max supported envelope": [
+        0.3,
+        0.3
+      ],
+      "Corsair Vengeance RGB Pro (excluded)": [
+        null,
+        null
+      ]
+    },
+    "max_clear_bag_allowance_note": "[full-thickness box, stepped gauge with 6 mm bare-PCB band at the pin edge]"
+  },
+  "limitations": [
+    "Rigid Boolean checks. Latch flex is approximated by translating the whole isolated arm/tooth region inward; real cantilever bending (less travel near the root) only makes the measured self-collision worse at the tooth tip. Wall flex, pinch force, retention force, fatigue and printer tolerance are untested.",
+    "Bag gauges are rectangular boxes with a uniform allowance per face; real bag folds, paper or foam compression and rattle are not modelled. The 6 mm bare-PCB band of the stepped gauge is an assumption; real heatspreader outlines vary.",
+    "Module dimensions are the submission's example table, not independently re-measured products.",
+    "Slide motion is sampled at discrete stations, not a continuous swept volume.",
+    "No printing, slicing or physical handling, drop or shipping test has occurred."
+  ]
+}

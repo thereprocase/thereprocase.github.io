@@ -1,0 +1,66 @@
+[
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/kimi31-dimm/base.stl",
+    "sha256": "5961fb332edaf594785b34fbcb3e70d1aa0f5e1f599457975b19e8bf2bcae0e4",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 5180,
+    "triangles": 10364
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/kimi31-dimm/lid.stl",
+    "sha256": "e6c061118c318c42f8c487f294d15bb73f6d1f8127f217c656b61582d59311aa",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -21.4
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 13874,
+    "triangles": 27760
+  }
+]

@@ -1,0 +1,34 @@
+A parametric 42 mm Gridfinity metric hardware organizer system for M2, M2.5, M3, and M4 socket-head cap screws, hex nuts, and flat washers has been generated, exported, and verified in this directory.
+
+### 1. Starter Assortment & 5×4 Grid Layout (`210.0 × 168.0 × 49.55 mm`)
+Instead of splitting the patch into narrow micro-slots for rarely used combinations, the starter layout uses **4 reusable parametric bin families** across **9 starter bins (23 compartments)** on a **5×4 magnet-ready baseplate**, plus **1 standalone `1×1×6U` expansion bin**:
+
+- **Left 2 Columns (`Cols 0..1`, `Rows 0..3`) — Type A (`2×1×3U`, 2 compartments, unstacked):**
+  - `bin_m2_nut_wash` (`Row 0`): **`[⬡ M2 NUT]`** + **`[◎ M2 WSH]`**
+  - `bin_m25_nut_wash` (`Row 1`): **`[⬡ M2.5 NUT]`** + **`[◎ M2.5 WSH]`**
+  - `bin_m3_nut_wash` (`Row 2`): **`[⬡ M3 NUT]`** + **`[◎ M3 WSH]`**
+  - `bin_m4_nut_wash` (`Row 3`): **`[⬡ M4 NUT]`** + **`[◎ M4 WSH]`**
+  - Kept unstacked so matching nuts and washers remain accessible regardless of which screw bin is lifted to a project. Each compartment holds 41–953 pieces (`16.05 cm³` safe fill volume; 3.1%–72.5% full at 30 pieces).
+- **Right 3 Columns (`Cols 2..4`, `Rows 0..3`) — Type B (`3×1×3U`, 3 compartments) & Type C (`3×1×6U`, 3 compartments):**
+  - `Row 0` (Front, Bottom): `bin_m2_shcs` (`3×1×3U`) — **`M2×6`**, **`M2×8`**, **`M2×12`** (55–97 screws/pocket; 20.6%–35.8% full at 20 screws)
+  - `Row 0` (Front, Stacked Top): `bin_m25_shcs` (`3×1×3U`) — **`M2.5×6`**, **`M2.5×8`**, **`M2.5×12`** (38–58 screws/pocket; 34.3%–51.9% full at 20 screws)
+  - `Row 1`: `bin_m3_shcs_short` (`3×1×3U`, unstacked) — **`M3×6`**, **`M3×8`**, **`M3×10`** (28–35 screws/pocket; 56.3%–70.3% full at 20 screws)
+  - `Row 2`: `bin_m3_shcs_long` (`3×1×6U`, unstacked) — **`M3×12`**, **`M3×16`**, **`M3×20`** (48–75 screws/pocket; 26.7%–40.9% full at 20 screws)
+  - `Row 3` (Rear): `bin_m4_shcs` (`3×1×6U`, unstacked) — **`M4×10`**, **`M4×16`**, **`M4×20`** (28–43 screws/pocket; 46.0%–69.1% full at 20 screws)
+- **Expansion Module — Type D (`1×1×6U`, 1 compartment):**
+  - `bin_ext_1x1x6u_m5_nut` — **`[⬡ M5 NUT]`** (`47.40 cm³` safe fill volume, 63-nut capacity), illustrating single-cell expansion onto any adjacent 42 mm baseplate cell or `3U` stack.
+
+### 2. Interfaces, Clearances, Typography & Handling
+- **42.0 mm Gridfinity Interfaces:** Bins measure `41.50`, `83.50`, and `125.50 mm` in X by `41.50 mm` in Y (`0.50 mm` measured clear gap between every adjacent pair), with standard stepped feet (`4.75 mm` profile + `0.25 mm` inter-cell bridge clearance) and `Ø6.50 mm` bridge-free magnet pockets on `±13.0 mm` cell centers. Lifting any bin straight up clears its neighbors without snagging or tipping them.
+- **Stacking & Unobstructed Reading:** Two `3U` bins stack (`3U + 3U = 6U = 49.55 mm` overall height with baseplate) to match the `6U` rear screw bins. Because the single stacked pair sits on the exposed front edge (`Row 0`) and every bin carries matching `0.60 mm` front-face engraved labels inside the solid under-scoop wall, `M2×6 / M2×8 / M2×12` remain readable from the front of the bench without lifting `bin_m25_shcs`.
+- **Finger-Scoop Retrieval:** Every compartment provides a `36.3–40.1 × 27.5 mm` clear top opening in front of the label shelf and a full-width cylindrical front scoop (`R10.0 mm` in `3U`, `R12.0 mm` in `6U`) tangent to the `Z = 6.20 mm` floor so single `0.3 mm` M2 washers and `6 mm` screws slide smoothly out on a fingertip.
+- **Permanent Fillaprint Labels:** Uses `assets/fillaprint/Fillaprint-Regular.ttf` at `8.40 mm` em (`w = 0.42 mm` extrusion width → **`5.88 mm` capital height**, **`0.84 mm` minimum stroke and counter gap**). Nut and washer pockets combine explicit text (`NUT` vs `WSH`) with raised tactile silhouettes (6-sided hex nut `4.60 mm` AF vs round washer `Ø4.80 mm`). Top relief (`0.60 mm`) sits `0.80 mm` below the `z_nom` stacking plane so stacked feet never contact the lettering.
+
+### 3. Physical Fit Tests & Limitations
+- **Physical Fit Test Recommended:** Print `parts/bin_ext_1x1x6u_m5_nut.stl` first to verify drop-in clearance on your existing 42 mm Gridfinity baseplate (`0.25 mm/side` nominal XY clearance can tighten if extrusion multiplier or elephant-foot compensation is off), test `6×2 mm` magnet fit + CA-glue retention in the `Ø6.50 mm` pockets, and check the top label layers in your slicer at `0.40–0.42 mm` Arachne line width.
+- **Limitations:** Starter screw compartments are sized for socket-head cap screws up to `20 mm` (at 20+ pieces); `25 mm+` screws or bulky nyloc/flange nuts should be added using `6U` bins (`Type C` or `Type D`) via `get_bin_specs()` in `src/organizer_cad.py`.
+
+### 4. Delivered Files
+- **Parametric Source & Verification:** `src/organizer_cad.py`, `src/verify_system.py`
+- **CAD & Binary Mesh Exports (11 parts):** `parts/baseplate_5x4.{step,stl}` and `parts/bin_*.{step,stl}`
+- **Assembly & Measured Checks:** `assembly.json`, `checks/VERIFICATION.md`, `checks/verification_report.json`, `checks/cad_metrics.json`, and `README.md`

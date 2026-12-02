@@ -1,0 +1,29 @@
+Completed the parametric mailer and exports in this run directory.
+
+### Deliverables
+- `src/mailer.py` — complete build123d source
+- `exports/base.step`, `exports/lid.step`
+- `exports/base.stl`, `exports/lid.stl` — binary, watertight single-body STLs
+- `exports/assembly.step`
+- `assembly.json` — actual closed-assembly transforms in mm
+- `README.md` — dimensions, loading, opening, removal, cushioning, and rebuild instructions
+- `checks.json` plus detailed CAD, functional, and mesh reports
+
+### Design and fit
+- Closed size: **154.1 × 122.1 × 21.4 mm**
+- Bare-module envelope: **137 × 43 × 9 mm**
+- Folded, individually bagged envelope: **140 × 48 × 10.5 mm per stick**
+- Nominal examples checked:
+  - Kingston FURY Beast: 133.35 × 34 × 7.2 mm
+  - HyperX Predator: 133.35 × 42.2 × 8.3 mm
+- Taller RGB/finned modules and anything exceeding those envelopes are excluded.
+
+The cap uses two rounded snap detents, flexible tongues, and pull tabs. Underside finger holes push the bagged heatspreader end for removal. Supports, filler lands, and push holes avoid the gold-contact corridors.
+
+All labels use the supplied FillaPrint font at **10 mm em**, measured as **7 mm cap height and 1.0 mm strokes**, intended for two 0.5 mm extrusions.
+
+### Verification
+- **20/20 exact functional checks passed**, including bag envelopes, contact corridors, finger gauges, example contact solids, and re-imported assembly interference.
+- Both STLs passed binary-format, watertightness, winding, body-count, volume, bounds, and print-orientation checks.
+
+No printing or slicing was performed. Physical testing is still required for snap force and fatigue, real bag/filler fit and rattle, printed label legibility, and drop/vibration/crush performance in the selected outer carton.

@@ -1,0 +1,578 @@
+[
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/baseplate_5x4.stl",
+    "sha256": "1c00b5bfe916f89234549cc3ff3d3191f8d7b41dfbed2b0a6053df07491c099d",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        105.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        84.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 6130,
+    "triangles": 12320
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M2p5_S_16-20.stl",
+    "sha256": "f3f174dab05b397198665cc4995b2d73e21a0bc50a10edf87c6f33985dad0929",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        242.75
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        20.75
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 14300,
+    "triangles": 28604
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M4_C_16-20.stl",
+    "sha256": "26eacdd75cec186f92fb2a0c4ef7e5e54cdf85f3f8f0683ea535ee63158ff86b",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        317.25
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        41.746456146240234
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 15106,
+    "triangles": 30208
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M4_H_nut-wash.stl",
+    "sha256": "d760aa24f51d098db27ec96b2b29fd483715fa5da8a0421ced4fe95bec97eb08",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        20.75
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        200.75
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 13721,
+    "triangles": 27446
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M2_H_nut-wash.stl",
+    "sha256": "2725ba35c0749308071cffbce077b8f03b9125f5301f1beb192db501adac797a",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        74.25
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        200.75
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 12691,
+    "triangles": 25378
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M2_S_10-12.stl",
+    "sha256": "d27f29ce0bbf0113d604772ef25ea45616813e0e13a15cceb2aab59f6c6f8144",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        127.75
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        200.75
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 11762,
+    "triangles": 23520
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M2_S_16-20.stl",
+    "sha256": "a1f13d00d14d25193ef2bcc6adc9e8740ddf64490f719ab4a3767f306c79ac4a",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        181.25
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        200.75
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 11856,
+    "triangles": 23708
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M2_S_6-8.stl",
+    "sha256": "5a0d7c360a472fda00638925d757832f661dd198817715f241c223b828c42a2f",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        234.75
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        200.75
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 11104,
+    "triangles": 22204
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M2p5_H_nut-wash.stl",
+    "sha256": "706325a5558610614f9482ef97fa8bb3e08c50498349e7e9ef3f875dc12ecdcf",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        288.25
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        200.75
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 13567,
+    "triangles": 27130
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M2p5_S_10-12.stl",
+    "sha256": "6e82a64e6cf62c706df6b0c8419c16241be9afbd89f67939272bcfb6334c470c",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        20.75
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        254.25
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 12638,
+    "triangles": 25272
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M2p5_S_6-8.stl",
+    "sha256": "fe16622eda223c548d144b176e8a9096401f2d5506ede7d3f63fef7fc1f1223d",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        74.25
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        254.25
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 11980,
+    "triangles": 23956
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M3_H_nut-wash.stl",
+    "sha256": "1f5b6e1438c0c3db4086092d4b1927494914b823ea69a78c97d67d6e1c9bda4b",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        127.75
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        254.25
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 12661,
+    "triangles": 25318
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M3_S_10-12.stl",
+    "sha256": "ae0fd5ae61198a8a94855ad9e026df667668116f867a5a6d82c8e8ff07783d24",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        181.25
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        254.25
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 11732,
+    "triangles": 23460
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M3_S_16-20.stl",
+    "sha256": "69b173d679bf2cc28fa5041b5fbb51eaa270eae408f2091e62a71bab8ad38a0a",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        234.75
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        254.25
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 11826,
+    "triangles": 23648
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M3_S_6-8.stl",
+    "sha256": "9b54cd252e29d7bf99dad92e05324bf37e46734724920b7290ff10a889cd90d0",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        288.25
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        254.25
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 11074,
+    "triangles": 22144
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M4_S_8-12.stl",
+    "sha256": "d06967c4c8c79df311a9ab44f4dfaca88a22bbdc4f3bd50c18220312d454e843",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        20.75
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        307.75
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 11210,
+    "triangles": 22416
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_spare_H.stl",
+    "sha256": "d34a3e98acbccb3e58ed1b7f4811e979a9d59a9e383271797eaa9d1832172ef2",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        74.25
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        307.75
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 11458,
+    "triangles": 22912
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_spare_S.stl",
+    "sha256": "44e95dd9f548e24ca487ea299f966c9fd86567a2602c6571c2b511dd13e69cb9",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        127.75
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        307.75
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 11438,
+    "triangles": 22872
+  }
+]

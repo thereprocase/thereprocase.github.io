@@ -1,0 +1,30 @@
+Completed the parametric Gridfinity starter system.
+
+### Delivered
+
+- `README.md` — layout, handling, dimensions, regeneration, and fit-test instructions.
+- `layout.json` and `src/organizer.py` — editable assortment and original parametric CAD.
+- `exports/step/` — 21 part STEP files.
+- `exports/stl/` — 21 binary, watertight STL files.
+- `exports/assembly.step` — placed 21-part assembly.
+- `assembly.json` — part files and actual millimetre transforms.
+- `checks.json` — detailed measured verification.
+- `research/SOURCES.md` — Gridfinity and hardware-dimension references.
+
+### Starter layout
+
+The 210 × 168 mm base fills a 5 × 4 patch with 20 open bins:
+
+- **M2 screws:** 6, 10, 16 mm
+- **M2.5 screws:** 8, 12, 20 mm
+- **M3 screws:** 6, 10, 16 mm
+- **M4 screws:** 8, 12, 20 mm
+- Matching nuts occupy the front row; matching washers occupy the fifth column.
+
+Three reusable blanks provide straight clear volumes of **8.835, 19.497, and 30.160 cm³**, targeting 30 small parts or 20 screws per compartment. Labels are recessed 5 mm FillaPrint text. Rear 24 mm finger scoops and front grip recesses support retrieval and lifting.
+
+### Verification
+
+All checks pass: valid STEP round-trips, binary/watertight STLs, storage/access probes, capacity envelopes, stacking contact, and zero intersection for every bin in the full base assembly.
+
+Physical testing is still required for printer-specific fit, actual hardware counts, finger access, label contrast, loaded stacking, and tilt/spill behaviour. No printing or slicing was performed.

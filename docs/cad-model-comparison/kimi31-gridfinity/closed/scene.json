@@ -1,0 +1,243 @@
+{
+  "title": "Kimi31 Gridfinity",
+  "subtitle": "Assembled starter layout",
+  "caption": "Assembled starter layout \u00b7 actual submitted transforms",
+  "camera": {
+    "yaw": -1.05,
+    "pitch": 0.87,
+    "zoom": 1.05
+  },
+  "parts": [
+    {
+      "file": "part-0.bin.gz",
+      "vertices": 11066,
+      "triangles": 22208,
+      "edges": 7111,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-1.bin.gz",
+      "vertices": 2643,
+      "triangles": 5282,
+      "edges": 2227,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-2.bin.gz",
+      "vertices": 2935,
+      "triangles": 5866,
+      "edges": 2524,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-3.bin.gz",
+      "vertices": 2633,
+      "triangles": 5262,
+      "edges": 2216,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-4.bin.gz",
+      "vertices": 2561,
+      "triangles": 5118,
+      "edges": 2143,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-5.bin.gz",
+      "vertices": 3431,
+      "triangles": 6858,
+      "edges": 3034,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-6.bin.gz",
+      "vertices": 3667,
+      "triangles": 7330,
+      "edges": 3255,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-7.bin.gz",
+      "vertices": 3889,
+      "triangles": 7774,
+      "edges": 3484,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-8.bin.gz",
+      "vertices": 3657,
+      "triangles": 7310,
+      "edges": 3244,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-9.bin.gz",
+      "vertices": 3515,
+      "triangles": 7026,
+      "edges": 3103,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-10.bin.gz",
+      "vertices": 3723,
+      "triangles": 7442,
+      "edges": 3331,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-11.bin.gz",
+      "vertices": 3759,
+      "triangles": 7514,
+      "edges": 3348,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-12.bin.gz",
+      "vertices": 4139,
+      "triangles": 8274,
+      "edges": 3734,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-13.bin.gz",
+      "vertices": 3749,
+      "triangles": 7494,
+      "edges": 3337,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-14.bin.gz",
+      "vertices": 3765,
+      "triangles": 7526,
+      "edges": 3353,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-15.bin.gz",
+      "vertices": 3421,
+      "triangles": 6838,
+      "edges": 3023,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-16.bin.gz",
+      "vertices": 3837,
+      "triangles": 7670,
+      "edges": 3428,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-17.bin.gz",
+      "vertices": 4109,
+      "triangles": 8214,
+      "edges": 3705,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-18.bin.gz",
+      "vertices": 3827,
+      "triangles": 7650,
+      "edges": 3417,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-19.bin.gz",
+      "vertices": 3735,
+      "triangles": 7466,
+      "edges": 3324,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    },
+    {
+      "file": "part-20.bin.gz",
+      "vertices": 3349,
+      "triangles": 6694,
+      "edges": 2950,
+      "color": [
+        0.36,
+        0.64,
+        0.69
+      ]
+    }
+  ]
+}

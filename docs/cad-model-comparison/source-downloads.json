@@ -1,0 +1,220 @@
+{
+ "release": "thereprocase/thereprocase.github.io@cad-model-comparison-sources-20261202",
+ "runs": {
+  "astra-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/astra-dimm-source-and-exports.zip",
+   "bytes": 8384690,
+   "sha256": "1484b697d22b66e06253311188e0efc1ef1389e7fbbfba8d8587827e2999839f"
+  },
+  "astra-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/astra-gridfinity-source-and-exports.zip",
+   "bytes": 13413197,
+   "sha256": "eccdcdac83102e4aaafc5f3967ebeee17f77d1c42058fc7552cfd944d5b8aee9"
+  },
+  "astra62-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/astra62-dimm-source-and-exports.zip",
+   "bytes": 1507435,
+   "sha256": "6fb5ce57b4ac4ab572d37c3ff7aa4e50c64f9c7c2c5021b18d575581831fe14c"
+  },
+  "astra62-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/astra62-gridfinity-source-and-exports.zip",
+   "bytes": 13882303,
+   "sha256": "a1ee8babd9415d6c4a967a6d4f3f848f3de92446b7da22d7fddf3939d2fbc623"
+  },
+  "carbon-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/carbon-dimm-source-and-exports.zip",
+   "bytes": 11206927,
+   "sha256": "9245efe75c90dbeff12de0d55a337149f0c433d42b73253fee0a1c72dd5be2e2"
+  },
+  "carbon-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/carbon-gridfinity-source-and-exports.zip",
+   "bytes": 25952545,
+   "sha256": "b50d67b7fa544577564184aab090a15fbe827a09649180f35e84b352accd770b"
+  },
+  "deepseek-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/deepseek-dimm-source-and-exports.zip",
+   "bytes": 2918800,
+   "sha256": "8f29759839b355cd3e5a6527539c888ee94f37021a16e47704e653bc8ead71da"
+  },
+  "deepseek-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/deepseek-gridfinity-source-and-exports.zip",
+   "bytes": 9387800,
+   "sha256": "5636a799ed1af28be164719bd81dadaddc910acff0e82556bc3110b3f59810b7"
+  },
+  "ergo-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/ergo-dimm-source-and-exports.zip",
+   "bytes": 2513398,
+   "sha256": "942a30d370ac5e3b2921f49dcb4d85b16fedfcb43586905ac246ac655fa3f0b6"
+  },
+  "ergo-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/ergo-gridfinity-source-and-exports.zip",
+   "bytes": 63573686,
+   "sha256": "5930880c66de2ad6c44f2552699489fa8083b1e7024b138a545a24637134abd4"
+  },
+  "fable-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/fable-dimm-source-and-exports.zip",
+   "bytes": 9015093,
+   "sha256": "48443ab0cd48bfc9dd920e5360016383d396626e35189b4f2c3d1f57106d16f2"
+  },
+  "fable-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/fable-gridfinity-source-and-exports.zip",
+   "bytes": 15986280,
+   "sha256": "b80a44ea49a150652b78105f8432951260f5c0e453e34ee48e1bd350300a6a06"
+  },
+  "fable-gridfinity-corrected": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/fable-gridfinity-corrected-source-and-exports.zip",
+   "bytes": 15995480,
+   "sha256": "20f2053043c8e4d7557927cf5a3ecb1d8f0502753f98d1d3a0e5ee35cd6f2b44"
+  },
+  "gemini-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/gemini-dimm-source-and-exports.zip",
+   "bytes": 9179548,
+   "sha256": "7e17b5f94ddd529a3e2dc34a443a2dbc6d02500145e41788bd3e1f3cda982e1d"
+  },
+  "gemini-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/gemini-gridfinity-source-and-exports.zip",
+   "bytes": 15273898,
+   "sha256": "c531ddd68e8be0ce83b537a17a21f35ca24cf489d870ae2883773f1f5ff7aafb"
+  },
+  "glm-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/glm-dimm-source-and-exports.zip",
+   "bytes": 4592753,
+   "sha256": "fd670f4f6ff17488118d9f91dbd926e34fbcfb82e879359f561d09f74b9cfb02"
+  },
+  "glm-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/glm-gridfinity-source-and-exports.zip",
+   "bytes": 18184599,
+   "sha256": "ea93cab61bb47b829ea6a72f6e8690a786bc16e72a7b79806eaab31d55fe13a6"
+  },
+  "glmflash-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/glmflash-dimm-source-and-exports.zip",
+   "bytes": 2186309,
+   "sha256": "debb8cd18f287923b15a9b0726cdb1a6665ea60ba95e1ed0913d7ab4004a07d2"
+  },
+  "glmflash-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/glmflash-gridfinity-source-and-exports.zip",
+   "bytes": 21140920,
+   "sha256": "1c6ea308d42af1099990e19c92a1b7ed775e6990bcc093f411c6d228bef8d7df"
+  },
+  "hydrogen-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/hydrogen-dimm-source-and-exports.zip",
+   "bytes": 4822865,
+   "sha256": "ce313b5e8f4666e783d1f3ec3b31e9d5af70361bd41fc4dfca0c7a1563b6919e"
+  },
+  "hydrogen-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/hydrogen-gridfinity-source-and-exports.zip",
+   "bytes": 16790050,
+   "sha256": "6db3d2e26eca03913744ca1a39de82e37319f45bab75e8b35d18d6717d4e2d26"
+  },
+  "hydrogen-gridfinity-corrected": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/hydrogen-gridfinity-corrected-source-and-exports.zip",
+   "bytes": 17356796,
+   "sha256": "23be9dd4d9c373261670980b9ef3c5d465c3e44bf1f294f97d209aa4cc6585a7"
+  },
+  "kimi-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/kimi-dimm-source-and-exports.zip",
+   "bytes": 14937776,
+   "sha256": "0f9d30dc776d7675622caf01cafc063021f5eae193bcfb8fa1908bda585bc581"
+  },
+  "kimi-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/kimi-gridfinity-source-and-exports.zip",
+   "bytes": 17653579,
+   "sha256": "5f6446506103b3bc2bcb5711ad2e28c986e21d614f6321cecb9329f83f31900b"
+  },
+  "kimi-gridfinity-corrected": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/kimi-gridfinity-corrected-source-and-exports.zip",
+   "bytes": 30069552,
+   "sha256": "a887d490d3493b0bdf82a24185dfea7ec99ed7938062e6075175174fe45b7106"
+  },
+  "kimi31-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/kimi31-dimm-source-and-exports.zip",
+   "bytes": 10481126,
+   "sha256": "0a1ec859b6a43a0e6e3a467cb1239e62c0e59753c73e9cb9807542068c24fd40"
+  },
+  "kimi31-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/kimi31-gridfinity-source-and-exports.zip",
+   "bytes": 32589248,
+   "sha256": "22c10b85070ee51b6ce8c104384cf030265fbccc88256282bdaa430906227766"
+  },
+  "minflash-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/minflash-dimm-source-and-exports.zip",
+   "bytes": 9147065,
+   "sha256": "405c863571bb5d5513923c3e099c9e532fbfb05feae00e9dbf881c0835371baa"
+  },
+  "minflash-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/minflash-gridfinity-source-and-exports.zip",
+   "bytes": 12286095,
+   "sha256": "29b66ef5bb515cc03d4594c0e90d9073605219bfdaa38c36bfd7d08197a8f479"
+  },
+  "mistral-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/mistral-dimm-source-and-exports.zip",
+   "bytes": 3660931,
+   "sha256": "f6cd5ca19c8d9ef633b3de160f13fe671dc977ffc9a5045adc66304621b85cd6"
+  },
+  "mistral-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/mistral-gridfinity-source-and-exports.zip",
+   "bytes": 31032384,
+   "sha256": "490efea4b47d1ab32df11544504abbe25f5684a32510b3458ab9461b6808d1be"
+  },
+  "opus-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/opus-dimm-source-and-exports.zip",
+   "bytes": 16733313,
+   "sha256": "3c84f900b70117d18d39f2397c31440f604fc816d6d6cec27aaff515778cfe3f"
+  },
+  "opus-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/opus-gridfinity-source-and-exports.zip",
+   "bytes": 23067575,
+   "sha256": "aae4833c23e83fe2204d4223ee3c8178cb9bfd1d074622c53467c03ac39fa2b3"
+  },
+  "oss120-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/oss120-dimm-source-and-exports.zip",
+   "bytes": 139132,
+   "sha256": "f2d299280beb6bfd1e15262b4d753f5d53b1559523986a1be3a78ad6e78dc5aa"
+  },
+  "oss120-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/oss120-gridfinity-source-and-exports.zip",
+   "bytes": 3923763,
+   "sha256": "6a63bbd9887ae5f50549c78bb4e07b84862390a67a17b78e6be77da115b1d1a8"
+  },
+  "qwen-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/qwen-dimm-source-and-exports.zip",
+   "bytes": 2122640,
+   "sha256": "544ab5bc2f6ae5ec4b5ad2c0090d765828e281296a680e0531d894a0601cd1fb"
+  },
+  "qwen-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/qwen-gridfinity-source-and-exports.zip",
+   "bytes": 28615685,
+   "sha256": "b5357fe07a28b99356f3fcb920f5be60fc2bf7d7a85489a30b03522ae185be42"
+  },
+  "sol-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/sol-dimm-source-and-exports.zip",
+   "bytes": 1382644,
+   "sha256": "8d4ea92e492cdfa47538d31eebc7018f8966c7d368edecd18b4ffda66a454952"
+  },
+  "sol-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/sol-gridfinity-source-and-exports.zip",
+   "bytes": 12892049,
+   "sha256": "75193a6557c84312b2786351838be1a2a423ceb7af074f43241d62b4f85f5dec"
+  },
+  "sonnet-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/sonnet-dimm-source-and-exports.zip",
+   "bytes": 4379395,
+   "sha256": "01b6c472cff497ebbfe9fe4798859228cae6d218c26d65994114bf276601e286"
+  },
+  "sonnet-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/sonnet-gridfinity-source-and-exports.zip",
+   "bytes": 23276716,
+   "sha256": "cf866811c47a63bdd4f72fcf966714b6062629831e9830df0b1ef59f0216197a"
+  },
+  "terra-dimm": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/terra-dimm-source-and-exports.zip",
+   "bytes": 951605,
+   "sha256": "6db04a9ea8553a2937ad99dc085ce16a6b3e1eb9c546d6d39326c1f67413b4ca"
+  },
+  "terra-gridfinity": {
+   "url": "https://github.com/thereprocase/thereprocase.github.io/releases/download/cad-model-comparison-sources-20261202/terra-gridfinity-source-and-exports.zip",
+   "bytes": 13259435,
+   "sha256": "26da3beb6bc2875aedb084c6505253c18b2201e0f979f0a986aac2c8e89c2292"
+  }
+ }
+}

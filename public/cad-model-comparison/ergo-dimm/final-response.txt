@@ -1,0 +1,1 @@
+Run stopped by the owner after 100 minutes with no handover (101 model steps, 18.6M input and 586K output tokens, $2.92). The exported parts are shown as they stood when it was stopped.

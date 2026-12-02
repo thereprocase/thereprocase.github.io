@@ -1,0 +1,663 @@
+{
+ "parts": [
+  {
+   "name": "baseplate_5x4",
+   "stl": "./output/stl/baseplate_5x4.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "M2p5_S_16-20",
+   "stl": "./output/stl/bin_M2p5_S_16-20.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     -42.0
+    ],
+    [
+     0,
+     1,
+     0,
+     -21.0
+    ],
+    [
+     0,
+     0,
+     1,
+     0.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "color": [
+    0.98,
+    0.63,
+    0.28
+   ]
+  },
+  {
+   "name": "M4_C_16-20",
+   "stl": "./output/stl/bin_M4_C_16-20.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     63.0
+    ],
+    [
+     0,
+     1,
+     0,
+     21.0
+    ],
+    [
+     0,
+     0,
+     1,
+     0.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "color": [
+    0.98,
+    0.63,
+    0.28
+   ]
+  },
+  {
+   "name": "M4_H_nut-wash",
+   "stl": "./output/stl/bin_M4_H_nut-wash.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     84.0
+    ],
+    [
+     0,
+     1,
+     0,
+     63.0
+    ],
+    [
+     0,
+     0,
+     1,
+     0.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "color": [
+    0.98,
+    0.63,
+    0.28
+   ]
+  },
+  {
+   "name": "bin_M2_H_nut-wash",
+   "stl": "./output/stl/bin_M2_H_nut-wash.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  },
+  {
+   "name": "bin_M2_S_10-12",
+   "stl": "./output/stl/bin_M2_S_10-12.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  },
+  {
+   "name": "bin_M2_S_16-20",
+   "stl": "./output/stl/bin_M2_S_16-20.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  },
+  {
+   "name": "bin_M2_S_6-8",
+   "stl": "./output/stl/bin_M2_S_6-8.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  },
+  {
+   "name": "bin_M2p5_H_nut-wash",
+   "stl": "./output/stl/bin_M2p5_H_nut-wash.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  },
+  {
+   "name": "bin_M2p5_S_10-12",
+   "stl": "./output/stl/bin_M2p5_S_10-12.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  },
+  {
+   "name": "bin_M2p5_S_6-8",
+   "stl": "./output/stl/bin_M2p5_S_6-8.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  },
+  {
+   "name": "bin_M3_H_nut-wash",
+   "stl": "./output/stl/bin_M3_H_nut-wash.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  },
+  {
+   "name": "bin_M3_S_10-12",
+   "stl": "./output/stl/bin_M3_S_10-12.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  },
+  {
+   "name": "bin_M3_S_16-20",
+   "stl": "./output/stl/bin_M3_S_16-20.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  },
+  {
+   "name": "bin_M3_S_6-8",
+   "stl": "./output/stl/bin_M3_S_6-8.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  },
+  {
+   "name": "bin_M4_S_8-12",
+   "stl": "./output/stl/bin_M4_S_8-12.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  },
+  {
+   "name": "bin_spare_H",
+   "stl": "./output/stl/bin_spare_H.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  },
+  {
+   "name": "bin_spare_S",
+   "stl": "./output/stl/bin_spare_S.stl",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "layout_only": true
+  }
+ ]
+}

@@ -1,0 +1,413 @@
+{
+ "parts": [
+  {
+   "name": "baseplate_5x4",
+   "stl": "./parts/baseplate_5x4.stl",
+   "step": "./parts/baseplate_5x4.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "quantity": 1
+  },
+  {
+   "name": "bin_m2_nut_wash",
+   "stl": "./parts/bin_m2_nut_wash.stl",
+   "step": "./parts/bin_m2_nut_wash.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -63.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     3.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "quantity": 1
+  },
+  {
+   "name": "bin_m25_nut_wash",
+   "stl": "./parts/bin_m25_nut_wash.stl",
+   "step": "./parts/bin_m25_nut_wash.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -63.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     3.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "quantity": 1
+  },
+  {
+   "name": "bin_m3_nut_wash",
+   "stl": "./parts/bin_m3_nut_wash.stl",
+   "step": "./parts/bin_m3_nut_wash.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -63.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     3.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "quantity": 1
+  },
+  {
+   "name": "bin_m4_nut_wash",
+   "stl": "./parts/bin_m4_nut_wash.stl",
+   "step": "./parts/bin_m4_nut_wash.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -63.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     3.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "quantity": 1
+  },
+  {
+   "name": "bin_m2_shcs",
+   "stl": "./parts/bin_m2_shcs.stl",
+   "step": "./parts/bin_m2_shcs.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     42.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     3.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "quantity": 1
+  },
+  {
+   "name": "bin_m25_shcs",
+   "stl": "./parts/bin_m25_shcs.stl",
+   "step": "./parts/bin_m25_shcs.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     42.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     24.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "quantity": 1
+  },
+  {
+   "name": "bin_m3_shcs_short",
+   "stl": "./parts/bin_m3_shcs_short.stl",
+   "step": "./parts/bin_m3_shcs_short.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     42.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     3.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "quantity": 1
+  },
+  {
+   "name": "bin_m3_shcs_long",
+   "stl": "./parts/bin_m3_shcs_long.stl",
+   "step": "./parts/bin_m3_shcs_long.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     42.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     3.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "quantity": 1
+  },
+  {
+   "name": "bin_m4_shcs",
+   "stl": "./parts/bin_m4_shcs.stl",
+   "step": "./parts/bin_m4_shcs.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     42.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     3.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "quantity": 1
+  },
+  {
+   "name": "bin_ext_1x1x6u_m5_nut",
+   "stl": "./parts/bin_ext_1x1x6u_m5_nut.stl",
+   "step": "./parts/bin_ext_1x1x6u_m5_nut.step",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "quantity": 1,
+   "layout_only": true,
+   "note": "Exported 1x1x6U M5 NUT expansion bin; assembly.json lists it under standalone_expansion_parts with no placement."
+  }
+ ]
+}

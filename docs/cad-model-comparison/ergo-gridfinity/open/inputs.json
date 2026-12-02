@@ -1,0 +1,34 @@
+[
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/baseplate_5x4.stl",
+    "sha256": "1c00b5bfe916f89234549cc3ff3d3191f8d7b41dfbed2b0a6053df07491c099d",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 6130,
+    "triangles": 12320
+  }
+]

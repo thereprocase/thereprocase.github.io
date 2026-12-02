@@ -1,0 +1,21 @@
+{
+  "source_assembly": "./assembly.json",
+  "note": "Transforms copied from the run's assembly.json transform_matrix_4x4_mm (both identity: both STLs are exported in closed assembled coordinates). The base prints as exported; the lid's submitted print pose is 'rotate 180 deg about X or Y so the Z=53.6 top lies on the bed', recorded here as 180 deg about X.",
+  "parts": [
+    {
+      "name": "mailer_base",
+      "stl": "./exports/mailer_base.stl",
+      "step": "./exports/mailer_base.step",
+      "transform": [[1.0,0.0,0.0,0.0],[0.0,1.0,0.0,0.0],[0.0,0.0,1.0,0.0],[0.0,0.0,0.0,1.0]],
+      "print_rotation_degrees_xyz": [0, 0, 0]
+    },
+    {
+      "name": "mailer_lid",
+      "stl": "./exports/mailer_lid.stl",
+      "step": "./exports/mailer_lid.step",
+      "transform": [[1.0,0.0,0.0,0.0],[0.0,1.0,0.0,0.0],[0.0,0.0,1.0,0.0],[0.0,0.0,0.0,1.0]],
+      "print_rotation_degrees_xyz": [180, 0, 0],
+      "color": [0.98, 0.63, 0.28]
+    }
+  ]
+}

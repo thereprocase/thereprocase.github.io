@@ -1,0 +1,114 @@
+{
+ "parts": [
+  {
+   "name": "mailer_tray",
+   "stl": "./parts/mailer_tray.stl",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "mailer_sleeve",
+   "stl": "./parts/mailer_sleeve.stl",
+   "transform": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     -78.3
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0,
+     8.25
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "color": [
+    0.98,
+    0.63,
+    0.28
+   ]
+  },
+  {
+   "name": "cushion_set",
+   "stl": "./parts/cushion_set.stl",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

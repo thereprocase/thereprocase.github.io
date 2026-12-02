@@ -352,5 +352,97 @@
     "font_sha256": "f2986cc7cfd4ea2b00a23ead531076445f784576e577fffbf7e7b25431f4a88f",
     "effort": "Antigravity CLI Medium preset (explicitly selected)",
     "one_shot": true
+  },
+  {
+    "slug": "astra62",
+    "engine": "opencode",
+    "model": "openai/gpt-6.2-astra",
+    "model_as_run": "openai/gpt-6.2-astra-pro via OpenRouter (OpenCode, default variant)",
+    "provider": "OpenRouter, called from OpenCode in a plain lab folder outside the isolated harness",
+    "design": "dimm",
+    "prompt_sha256": "f33801a484c793219acf3bfaf5c9ca4eda49a596f049dd3005f0ca716cd5f8ff",
+    "font_sha256": "f2986cc7cfd4ea2b00a23ead531076445f784576e577fffbf7e7b25431f4a88f",
+    "effort": "model default",
+    "one_shot": true,
+    "imported": "imported-runs.json"
+  },
+  {
+    "slug": "astra62",
+    "engine": "codex",
+    "model": "openai/gpt-6.2-astra",
+    "model_as_run": "gpt-6.2-astra via Codex CLI 0.169.0 with ChatGPT sign-in",
+    "provider": "OpenAI through Codex CLI in a plain lab folder outside the isolated harness (workspace-write sandbox)",
+    "design": "gridfinity",
+    "prompt_sha256": "535ec85c4d374a7fb93deb96fad124a7ae5b6e2ff1d07f087d38d8e72aa54642",
+    "font_sha256": "f2986cc7cfd4ea2b00a23ead531076445f784576e577fffbf7e7b25431f4a88f",
+    "effort": "high (recorded in the Codex session)",
+    "one_shot": true,
+    "imported": "imported-runs.json"
+  },
+  {
+    "slug": "ergo",
+    "engine": "opencode",
+    "model": "amazon/ergo-1.0",
+    "provider": "OpenRouter through the lab LiteLLM gateway, restricted to Amazon Bedrock",
+    "design": "dimm",
+    "prompt_sha256": "f33801a484c793219acf3bfaf5c9ca4eda49a596f049dd3005f0ca716cd5f8ff",
+    "font_sha256": "f2986cc7cfd4ea2b00a23ead531076445f784576e577fffbf7e7b25431f4a88f",
+    "effort": "model default",
+    "one_shot": true
+  },
+  {
+    "slug": "ergo",
+    "engine": "opencode",
+    "model": "amazon/ergo-1.0",
+    "provider": "OpenRouter through the lab LiteLLM gateway, restricted to Amazon Bedrock",
+    "design": "gridfinity",
+    "prompt_sha256": "535ec85c4d374a7fb93deb96fad124a7ae5b6e2ff1d07f087d38d8e72aa54642",
+    "font_sha256": "f2986cc7cfd4ea2b00a23ead531076445f784576e577fffbf7e7b25431f4a88f",
+    "effort": "model default",
+    "one_shot": true
+  },
+  {
+    "slug": "kimi31",
+    "engine": "opencode",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "provider": "OpenRouter through the lab LiteLLM gateway, restricted to Moonshot AI",
+    "design": "dimm",
+    "prompt_sha256": "f33801a484c793219acf3bfaf5c9ca4eda49a596f049dd3005f0ca716cd5f8ff",
+    "font_sha256": "f2986cc7cfd4ea2b00a23ead531076445f784576e577fffbf7e7b25431f4a88f",
+    "effort": "model default",
+    "one_shot": true
+  },
+  {
+    "slug": "kimi31",
+    "engine": "opencode",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "provider": "OpenRouter through the lab LiteLLM gateway, restricted to Moonshot AI",
+    "design": "gridfinity",
+    "prompt_sha256": "535ec85c4d374a7fb93deb96fad124a7ae5b6e2ff1d07f087d38d8e72aa54642",
+    "font_sha256": "f2986cc7cfd4ea2b00a23ead531076445f784576e577fffbf7e7b25431f4a88f",
+    "effort": "model default",
+    "one_shot": true
+  },
+  {
+    "slug": "carbon",
+    "engine": "opencode",
+    "model": "google/gemini-4-carbon",
+    "provider": "OpenRouter through the lab LiteLLM gateway, restricted to Google Vertex (global)",
+    "design": "dimm",
+    "prompt_sha256": "f33801a484c793219acf3bfaf5c9ca4eda49a596f049dd3005f0ca716cd5f8ff",
+    "font_sha256": "f2986cc7cfd4ea2b00a23ead531076445f784576e577fffbf7e7b25431f4a88f",
+    "effort": "model default",
+    "one_shot": true
+  },
+  {
+    "slug": "carbon",
+    "engine": "opencode",
+    "model": "google/gemini-4-carbon",
+    "provider": "OpenRouter through the lab LiteLLM gateway, restricted to Google Vertex (global)",
+    "design": "gridfinity",
+    "prompt_sha256": "535ec85c4d374a7fb93deb96fad124a7ae5b6e2ff1d07f087d38d8e72aa54642",
+    "font_sha256": "f2986cc7cfd4ea2b00a23ead531076445f784576e577fffbf7e7b25431f4a88f",
+    "effort": "model default",
+    "one_shot": true
   }
 ]

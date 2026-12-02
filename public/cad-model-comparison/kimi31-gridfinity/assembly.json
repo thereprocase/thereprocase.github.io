@@ -1,0 +1,903 @@
+{
+ "source": "./assembly.json",
+ "print_orientation_basis": "No print pose stated by the run; STLs are exported underside-down on z=0 and used as printed.",
+ "parts": [
+  {
+   "name": "base_5x4",
+   "instance_id": "base_5x4",
+   "stl": "./exports/stl/base_5x4.stl",
+   "step": "./exports/step/base_5x4.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "bin_small_2u_nut_m2",
+   "instance_id": "r0c0_bin_small_2u_nut_m2",
+   "stl": "./exports/stl/bin_small_2u_nut_m2.stl",
+   "step": "./exports/step/bin_small_2u_nut_m2.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -84.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    0,
+    0
+   ],
+   "height_u": 2,
+   "label": "M2 NUT"
+  },
+  {
+   "name": "bin_small_2u_nut_m2p5",
+   "instance_id": "r0c1_bin_small_2u_nut_m2p5",
+   "stl": "./exports/stl/bin_small_2u_nut_m2p5.stl",
+   "step": "./exports/step/bin_small_2u_nut_m2p5.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -42.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    1,
+    0
+   ],
+   "height_u": 2,
+   "label": "M2.5 NUT"
+  },
+  {
+   "name": "bin_small_2u_nut_m3",
+   "instance_id": "r0c2_bin_small_2u_nut_m3",
+   "stl": "./exports/stl/bin_small_2u_nut_m3.stl",
+   "step": "./exports/step/bin_small_2u_nut_m3.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    2,
+    0
+   ],
+   "height_u": 2,
+   "label": "M3 NUT"
+  },
+  {
+   "name": "bin_small_2u_nut_m4",
+   "instance_id": "r0c3_bin_small_2u_nut_m4",
+   "stl": "./exports/stl/bin_small_2u_nut_m4.stl",
+   "step": "./exports/step/bin_small_2u_nut_m4.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     42.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    3,
+    0
+   ],
+   "height_u": 2,
+   "label": "M4 NUT"
+  },
+  {
+   "name": "bin_small_2u_washer_m2",
+   "instance_id": "r0c4_bin_small_2u_washer_m2",
+   "stl": "./exports/stl/bin_small_2u_washer_m2.stl",
+   "step": "./exports/step/bin_small_2u_washer_m2.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     84.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    4,
+    0
+   ],
+   "height_u": 2,
+   "label": "M2 WASHER"
+  },
+  {
+   "name": "bin_screw_3u_screw_m2x6",
+   "instance_id": "r1c0_bin_screw_3u_screw_m2x6",
+   "stl": "./exports/stl/bin_screw_3u_screw_m2x6.stl",
+   "step": "./exports/step/bin_screw_3u_screw_m2x6.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -84.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    0,
+    1
+   ],
+   "height_u": 3,
+   "label": "M2 x 6 SHCS"
+  },
+  {
+   "name": "bin_screw_3u_screw_m2p5x8",
+   "instance_id": "r1c1_bin_screw_3u_screw_m2p5x8",
+   "stl": "./exports/stl/bin_screw_3u_screw_m2p5x8.stl",
+   "step": "./exports/step/bin_screw_3u_screw_m2p5x8.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -42.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    1,
+    1
+   ],
+   "height_u": 3,
+   "label": "M2.5 x 8 SHCS"
+  },
+  {
+   "name": "bin_screw_3u_screw_m3x6",
+   "instance_id": "r1c2_bin_screw_3u_screw_m3x6",
+   "stl": "./exports/stl/bin_screw_3u_screw_m3x6.stl",
+   "step": "./exports/step/bin_screw_3u_screw_m3x6.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    2,
+    1
+   ],
+   "height_u": 3,
+   "label": "M3 x 6 SHCS"
+  },
+  {
+   "name": "bin_screw_3u_screw_m4x8",
+   "instance_id": "r1c3_bin_screw_3u_screw_m4x8",
+   "stl": "./exports/stl/bin_screw_3u_screw_m4x8.stl",
+   "step": "./exports/step/bin_screw_3u_screw_m4x8.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     42.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    3,
+    1
+   ],
+   "height_u": 3,
+   "label": "M4 x 8 SHCS"
+  },
+  {
+   "name": "bin_small_2u_washer_m2p5",
+   "instance_id": "r1c4_bin_small_2u_washer_m2p5",
+   "stl": "./exports/stl/bin_small_2u_washer_m2p5.stl",
+   "step": "./exports/step/bin_small_2u_washer_m2p5.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     84.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    4,
+    1
+   ],
+   "height_u": 2,
+   "label": "M2.5 WASHER"
+  },
+  {
+   "name": "bin_screw_3u_screw_m2x10",
+   "instance_id": "r2c0_bin_screw_3u_screw_m2x10",
+   "stl": "./exports/stl/bin_screw_3u_screw_m2x10.stl",
+   "step": "./exports/step/bin_screw_3u_screw_m2x10.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -84.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    0,
+    2
+   ],
+   "height_u": 3,
+   "label": "M2 x 10 SHCS"
+  },
+  {
+   "name": "bin_screw_3u_screw_m2p5x12",
+   "instance_id": "r2c1_bin_screw_3u_screw_m2p5x12",
+   "stl": "./exports/stl/bin_screw_3u_screw_m2p5x12.stl",
+   "step": "./exports/step/bin_screw_3u_screw_m2p5x12.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -42.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    1,
+    2
+   ],
+   "height_u": 3,
+   "label": "M2.5 x 12 SHCS"
+  },
+  {
+   "name": "bin_screw_3u_screw_m3x10",
+   "instance_id": "r2c2_bin_screw_3u_screw_m3x10",
+   "stl": "./exports/stl/bin_screw_3u_screw_m3x10.stl",
+   "step": "./exports/step/bin_screw_3u_screw_m3x10.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    2,
+    2
+   ],
+   "height_u": 3,
+   "label": "M3 x 10 SHCS"
+  },
+  {
+   "name": "bin_screw_3u_screw_m4x12",
+   "instance_id": "r2c3_bin_screw_3u_screw_m4x12",
+   "stl": "./exports/stl/bin_screw_3u_screw_m4x12.stl",
+   "step": "./exports/step/bin_screw_3u_screw_m4x12.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     42.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    3,
+    2
+   ],
+   "height_u": 3,
+   "label": "M4 x 12 SHCS"
+  },
+  {
+   "name": "bin_small_2u_washer_m3",
+   "instance_id": "r2c4_bin_small_2u_washer_m3",
+   "stl": "./exports/stl/bin_small_2u_washer_m3.stl",
+   "step": "./exports/step/bin_small_2u_washer_m3.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     84.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     21.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    4,
+    2
+   ],
+   "height_u": 2,
+   "label": "M3 WASHER"
+  },
+  {
+   "name": "bin_screw_4u_screw_m2x16",
+   "instance_id": "r3c0_bin_screw_4u_screw_m2x16",
+   "stl": "./exports/stl/bin_screw_4u_screw_m2x16.stl",
+   "step": "./exports/step/bin_screw_4u_screw_m2x16.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -84.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    0,
+    3
+   ],
+   "height_u": 4,
+   "label": "M2 x 16 SHCS"
+  },
+  {
+   "name": "bin_screw_4u_screw_m2p5x20",
+   "instance_id": "r3c1_bin_screw_4u_screw_m2p5x20",
+   "stl": "./exports/stl/bin_screw_4u_screw_m2p5x20.stl",
+   "step": "./exports/step/bin_screw_4u_screw_m2p5x20.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -42.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    1,
+    3
+   ],
+   "height_u": 4,
+   "label": "M2.5 x 20 SHCS"
+  },
+  {
+   "name": "bin_screw_4u_screw_m3x16",
+   "instance_id": "r3c2_bin_screw_4u_screw_m3x16",
+   "stl": "./exports/stl/bin_screw_4u_screw_m3x16.stl",
+   "step": "./exports/step/bin_screw_4u_screw_m3x16.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    2,
+    3
+   ],
+   "height_u": 4,
+   "label": "M3 x 16 SHCS"
+  },
+  {
+   "name": "bin_screw_4u_screw_m4x20",
+   "instance_id": "r3c3_bin_screw_4u_screw_m4x20",
+   "stl": "./exports/stl/bin_screw_4u_screw_m4x20.stl",
+   "step": "./exports/step/bin_screw_4u_screw_m4x20.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     42.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    3,
+    3
+   ],
+   "height_u": 4,
+   "label": "M4 x 20 SHCS"
+  },
+  {
+   "name": "bin_small_2u_washer_m4",
+   "instance_id": "r3c4_bin_small_2u_washer_m4",
+   "stl": "./exports/stl/bin_small_2u_washer_m4.stl",
+   "step": "./exports/step/bin_small_2u_washer_m4.step",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     84.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     63.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "print_rotation_degrees_xyz": [
+    0,
+    0,
+    0
+   ],
+   "grid_cell": [
+    4,
+    3
+   ],
+   "height_u": 2,
+   "label": "M4 WASHER"
+  }
+ ]
+}

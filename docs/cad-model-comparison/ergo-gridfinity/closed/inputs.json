@@ -1,0 +1,130 @@
+[
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/baseplate_5x4.stl",
+    "sha256": "1c00b5bfe916f89234549cc3ff3d3191f8d7b41dfbed2b0a6053df07491c099d",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 6130,
+    "triangles": 12320
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M2p5_S_16-20.stl",
+    "sha256": "f3f174dab05b397198665cc4995b2d73e21a0bc50a10edf87c6f33985dad0929",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -42.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -21.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 14300,
+    "triangles": 28604
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M4_C_16-20.stl",
+    "sha256": "26eacdd75cec186f92fb2a0c4ef7e5e54cdf85f3f8f0683ea535ee63158ff86b",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        63.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        21.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 15106,
+    "triangles": 30208
+  },
+  {
+    "mesh": "./lab/cad-design-comparison-20261103/site/ergo-gridfinity/bin_M4_H_nut-wash.stl",
+    "sha256": "d760aa24f51d098db27ec96b2b29fd483715fa5da8a0421ced4fe95bec97eb08",
+    "transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        84.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        63.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vertices": 13721,
+    "triangles": 27446
+  }
+]

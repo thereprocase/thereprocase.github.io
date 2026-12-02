@@ -1,6 +1,6 @@
 [
   {
-    "mesh": "/home/repro/lab/cad-design-comparison-20261103/render-staging/astra62-gridfinity/base.stl",
+    "mesh": "./lab/cad-design-comparison-20261103/render-staging/astra62-gridfinity/base.stl",
     "sha256": "ee259e6b34f8c4a73f9b7da1e6968d9483a629d8e1e7bf1e8ee9719237c1527d",
     "transform": [
       [

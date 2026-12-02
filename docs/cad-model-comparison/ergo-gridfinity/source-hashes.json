@@ -1,0 +1,20 @@
+{
+  "output/stl/baseplate_5x4.stl": "1c00b5bfe916f89234549cc3ff3d3191f8d7b41dfbed2b0a6053df07491c099d",
+  "output/stl/bin_M2p5_S_16-20.stl": "f3f174dab05b397198665cc4995b2d73e21a0bc50a10edf87c6f33985dad0929",
+  "output/stl/bin_M4_C_16-20.stl": "26eacdd75cec186f92fb2a0c4ef7e5e54cdf85f3f8f0683ea535ee63158ff86b",
+  "output/stl/bin_M4_H_nut-wash.stl": "d760aa24f51d098db27ec96b2b29fd483715fa5da8a0421ced4fe95bec97eb08",
+  "output/stl/bin_M2_H_nut-wash.stl": "2725ba35c0749308071cffbce077b8f03b9125f5301f1beb192db501adac797a",
+  "output/stl/bin_M2_S_10-12.stl": "d27f29ce0bbf0113d604772ef25ea45616813e0e13a15cceb2aab59f6c6f8144",
+  "output/stl/bin_M2_S_16-20.stl": "a1f13d00d14d25193ef2bcc6adc9e8740ddf64490f719ab4a3767f306c79ac4a",
+  "output/stl/bin_M2_S_6-8.stl": "5a0d7c360a472fda00638925d757832f661dd198817715f241c223b828c42a2f",
+  "output/stl/bin_M2p5_H_nut-wash.stl": "706325a5558610614f9482ef97fa8bb3e08c50498349e7e9ef3f875dc12ecdcf",
+  "output/stl/bin_M2p5_S_10-12.stl": "6e82a64e6cf62c706df6b0c8419c16241be9afbd89f67939272bcfb6334c470c",
+  "output/stl/bin_M2p5_S_6-8.stl": "fe16622eda223c548d144b176e8a9096401f2d5506ede7d3f63fef7fc1f1223d",
+  "output/stl/bin_M3_H_nut-wash.stl": "1f5b6e1438c0c3db4086092d4b1927494914b823ea69a78c97d67d6e1c9bda4b",
+  "output/stl/bin_M3_S_10-12.stl": "ae0fd5ae61198a8a94855ad9e026df667668116f867a5a6d82c8e8ff07783d24",
+  "output/stl/bin_M3_S_16-20.stl": "69b173d679bf2cc28fa5041b5fbb51eaa270eae408f2091e62a71bab8ad38a0a",
+  "output/stl/bin_M3_S_6-8.stl": "9b54cd252e29d7bf99dad92e05324bf37e46734724920b7290ff10a889cd90d0",
+  "output/stl/bin_M4_S_8-12.stl": "d06967c4c8c79df311a9ab44f4dfaca88a22bbdc4f3bd50c18220312d454e843",
+  "output/stl/bin_spare_H.stl": "d34a3e98acbccb3e58ed1b7f4811e979a9d59a9e383271797eaa9d1832172ef2",
+  "output/stl/bin_spare_S.stl": "44e95dd9f548e24ca487ea299f966c9fd86567a2602c6571c2b511dd13e69cb9"
+}

@@ -1,0 +1,7 @@
+Completed the **210 × 168 mm Gridfinity organizer** with a 5 × 4 base, 12 screw bins and eight shallow nut and washer bins. Each bin lifts independently by its rear FillaPrint label shelf. A curved front scoop helps tip a washer on edge or roll a short screw within reach.
+
+All **21 parts** have validated STEP and binary STL exports. Digital checks confirmed that each compartment fits its assigned 20 screws or 30 nuts or washers, all four stacking combinations clear, and the labels are visible from the front at 30° above horizontal.
+
+[Layout and handling guide](<./lab/cad-astra62pro-gridfinity/README.md>) · [Parametric CAD](<./lab/cad-astra62pro-gridfinity/organizer.py>) · [STEP and STL exports](<./lab/cad-astra62pro-gridfinity/parts>) · [Assembly transforms](<./lab/cad-astra62pro-gridfinity/assembly.json>) · [Measured checks](<./lab/cad-astra62pro-gridfinity/checks.json>)
+
+**Physical fit remains untested.** The first checks are seating on a known Gridfinity base, lifting a loaded interior bin, retrieving one M2 washer, and seeing how readily 20 loose M4×20 screws settle below the stacking rim.

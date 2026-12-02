@@ -1,0 +1,19 @@
+{
+  "verification_method": "None. The owner stopped the run at 100 minutes before any handover and assigned a score of zero; parts are rendered as they stood at the stop.",
+  "measured_results": [],
+  "run_totals": {
+    "input_tokens": 18631488,
+    "output_tokens": 586015,
+    "reasoning_tokens": 515999,
+    "cost_usd": 2.92,
+    "wall_minutes": 100,
+    "steps": 101
+  },
+  "screenshot_observations": [
+    "Sleeve legend glyphs overlap and do not read as text.",
+    "Cushion set mesh was not watertight at 19:22 (later state not checked)."
+  ],
+  "limitations": [
+    "No measured functional checks."
+  ]
+}

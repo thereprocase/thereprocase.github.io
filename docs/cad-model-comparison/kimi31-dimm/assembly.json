@@ -1,0 +1,21 @@
+{
+  "source_assembly": "./assembly.json",
+  "note": "Transforms built from the run's assembly.json rotation_matrix + translation_mm (p_assembly = R * p_part + t; exported print-pose STL to closed pose). Both exported STLs are already in the submitted print orientations (base bottom down; cap outer/recessed-text face down), so no extra print rotation is applied.",
+  "parts": [
+    {
+      "name": "base",
+      "stl": "./exports/base.stl",
+      "step": "./exports/base.step",
+      "transform": [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]],
+      "print_rotation_degrees_xyz": [0, 0, 0]
+    },
+    {
+      "name": "lid",
+      "stl": "./exports/lid.stl",
+      "step": "./exports/lid.step",
+      "transform": [[1.0, 0.0, 0.0, 0.0], [0.0, -1.0, 0.0, 0.0], [0.0, 0.0, -1.0, 21.4], [0.0, 0.0, 0.0, 1.0]],
+      "print_rotation_degrees_xyz": [0, 0, 0],
+      "color": [0.98, 0.63, 0.28]
+    }
+  ]
+}

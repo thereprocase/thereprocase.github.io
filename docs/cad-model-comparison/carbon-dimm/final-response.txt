@@ -1,0 +1,35 @@
+I have designed, verified, and exported a two-piece reusable mailer for two desktop DDR4 UDIMM sticks (`159.2 × 38.0 × 53.6 mm` closed, zero hardware, support-free FDM geometry).
+
+### Design Decisions & Functional Operation
+
+1. **Supported Module & Shielding-Bag Envelope (`≤ 141.0 × 44.0 × 9.0 mm` bare stick)**
+   - Each of the two separated bays measures **`152.0 mm (L) × 12.4 mm (W)`** with **`48.4 mm`** of vertical clearance from the `2.6 mm` floor to the recessed ceiling vaults, giving room for an individual `2" × 7"` or `2" × 8"` static shielding bag plus `1.5–3.0 mm` of paper or thin foam damping.
+   - **What fits**: Bare JEDEC DDR4 UDIMMs (`133.35 × 31.25 × 1.2 mm`), TeamGroup T-Force Vulcan Z (`140.0 × 32.0 × 7.0 mm`), Corsair Vengeance LPX (`135.0 × 33.5 × 7.1 mm`), Kingston Fury Beast (`133.35 × 34.0 × 7.2 mm`), G.Skill Ripjaws V (`133.35 × 42.0 × 7.8 mm`), Kingston Fury Renegade (`133.35 × 42.2 × 8.3 mm`), and standard G.Skill Trident Z / Neo / RGB (`44.0 mm` tall, upper bound with `4.25 mm` headroom above the pins).
+   - **What does not fit**: Oversized RGB light-bar coolers taller than `44 mm` (e.g., Corsair Vengeance RGB Pro at `51 mm`, Dominator Platinum RGB at `56 mm`, or Trident Z RGB DC at `59 mm`), which were deliberately excluded to keep the mailer compact.
+
+2. **Pin-Safe Loading (`PINS UP · ESD BAG`)**
+   - Modules load **heatspreader-down / gold contacts-up** onto the smooth `2.6 mm` base floor (`SLOT 1` and `SLOT 2`).
+   - Inside `mailer_lid`, 45-degree upper flank shoulders (`Z = 37.0..49.2 mm`) lightly guide folded bag cuffs or side padding away from the center plane while twin **`9.8 mm` wide ceiling vaults (`Z = 51.0 mm`)** stay completely clear of the PCB edge and gold fingers (`4.25–17.0 mm` clear headroom across all supported modules, `0.0 mm³` interference with a `150 × 6 × 6 mm` contact keep-out halo).
+
+3. **How the Lid Stays On & How You Get the Sticks Out**
+   - **Retention**: Full-length 45-degree captive dovetail rails (`0.22 mm` XY clearance, `0.20 mm` Z clearance) prevent vertical lift-off, a full-height rear wall (`X = -76.0 mm`) stops rearward travel flush, and twin XY-plane continuous-perimeter flex arms at the `+X` end lock with **`1.05 mm` positive catch overlap per side** behind `5.0 mm` solid front keeper blocks.
+   - **Carton-safe reopening**: The serrated pinch pads are recessed **`0.60 mm` inside the `38.0 mm` outer width** inside ergonomic side scallops so flat outer cardboard walls cannot trip them in transit. Pinching both pads inward (`~8.9 N` PETG / `~11.9 N` PLA per finger, `0.75%` peak bending strain) releases the teeth so the hood slides straight off along `+X`; pushing the hood closed cams and snaps shut automatically. Behind the latch slots, a continuous `1.70 mm` inner bay wall keeps both bays sealed on all six sides.
+   - **Getting the sticks out**: Setting the split line at **`Z = 25.0 mm`** with a **`Z = 17.6 mm` central divider saddle** leaves `9.0–21.8 mm` of every module standing above the outer tray rim (`16.4–29.2 mm` above the center saddle) once the hood slides off, so thumb and forefinger pinch the bagged heatspreader flanks directly—below the top gold pins—and lift straight out.
+
+4. **Fillaprint Labels**
+   - Built directly from `assets/fillaprint/Fillaprint-Regular.ttf` (`0.60 mm` deboss). Every label uses **`8.8–11.2 mm` em size** (**`6.16–7.84 mm` measured `H` cap height**, `0.88–1.12 mm` nominal stroke and minimum clear gap), exceeding Fillaprint's `14w` reference minimum for both `w = 0.32 mm` (`4.48 mm` cap) and `w = 0.42 mm` (`5.88 mm` cap).
+
+### What Still Needs a Physical Test
+
+- **Slide & latch clearance tuning**: The `0.22 mm` horizontal and `0.20 mm` vertical rail clearances assume calibrated extrusion and pressure advance; elephant's foot on layer 1 or over-extrusion may require minor XY hole/contour compensation.
+- **Snap force & wear cycling**: Analytical beam estimates (`~9–12 N` pinch force) depend on actual slicer perimeter count (`3–4` walls recommended) and filament modulus (PETG preferred over brittle matte PLA); run `20–50` physical latch cycles to verify feel and retention.
+- **Damping wrap thickness & drop test**: Thin bare `1.2 mm` PCBs need a folded paper/thin foam strip alongside the ESD bag to prevent sideways tilt in the `12.4 mm` bay, whereas `8.3–9.0 mm` thick modules need the bag tail folded neatly rather than bunched triple-thick on one side; verify rattle-free fit inside your outer shipping box before mailing.
+
+### Delivered Files
+
+- `mailer_cad.py` — Parametric `build123d` CAD source (`MailerParams`).
+- `exports/mailer_base.step`, `exports/mailer_lid.step` — Validated B-Rep STEP files (`0.0 mm³` closed interference).
+- `exports/mailer_base.stl`, `exports/mailer_lid.stl` — Watertight binary STL meshes (`Euler = 2`, consistent winding).
+- `assembly.json` — Part manifest with exact millimeter transforms (`4×4` matrices) and print orientations.
+- `verify_mailer.py`, `measured_checks.json` — Automated B-Rep, kinematic, module-fit, pin-halo, typography, and `trimesh` checks.
+- `README.md` — Envelope table, loading/printing guide, and honest limitations.

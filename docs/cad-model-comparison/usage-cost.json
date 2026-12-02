@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-11-16T20:18:58.250753+00:00",
+  "as_of_utc": "2026-12-02T12:18:30.212977+00:00",
   "pricing_as_of": "2026-11-03",
   "scope": "Measured counters in each isolated design run, including follow-ups and native guardian review overhead where present. Calls without recorded counters are excluded; archived setup attempts are excluded.",
   "token_semantics": "Counts accumulate across requests, including repeated context. Input includes cache reads and writes; cache columns are subsets. Reported reasoning is a subset of output. Do not add subset columns to input/output. Native counters may differ.",
@@ -1299,6 +1299,323 @@
         "measured_cache_write_ttl_tokens": {},
         "unknown_cache_write_ttl_tokens": 0
       }
+    },
+    "astra62-dimm": {
+      "model": "openai/gpt-6.2-astra",
+      "engine": "opencode",
+      "tokens": {
+        "input_tokens": 601729,
+        "cached_input_tokens": 447178,
+        "cache_write_input_tokens": 5035,
+        "output_tokens": 14101,
+        "reasoning_output_tokens": 5402
+      },
+      "usage_records": 14,
+      "assistant_records_without_tokens": 0,
+      "provenance": "OpenCode persisted assistant token counters.",
+      "api_price": {
+        "currency": "USD",
+        "pricing_as_of": "2026-11-03",
+        "rate_key": "openai/gpt-6.2-astra",
+        "source_urls": [
+          "https://openrouter.ai/api/v1/models",
+          "https://openrouter.ai/openai/gpt-6.2-astra-pro"
+        ],
+        "route_basis": "OpenRouter listing for openai/gpt-6.2-astra-pro, the model the mailer run called. The organizer run used gpt-6.2-astra through Codex with a ChatGPT sign-in, which has no per-token bill; OpenRouter listed both models at the same input and output rates.",
+        "assumptions": [
+          "Standard/global published reference route; no batch, priority, geographic, tax or payment-fee adjustment.",
+          "Inclusive input minus cache-read minus cache-write gives ordinary input. Reasoning is already part of output and is not added again.",
+          "Unknown cache-write retention: report lower/upper published TTL rates, not a precise single price."
+        ],
+        "usd": 1.9893892,
+        "usd_low": 1.9893892,
+        "usd_high": 1.9893892,
+        "available": true,
+        "max_request_input_tokens": 57938,
+        "request_pricing_groups": {
+          "standard": 14,
+          "default": 14
+        },
+        "measured_cache_write_ttl_tokens": {},
+        "unknown_cache_write_ttl_tokens": 5035
+      }
+    },
+    "astra62-gridfinity": {
+      "model": "openai/gpt-6.2-astra",
+      "engine": "codex",
+      "tokens": {
+        "input_tokens": 2653856,
+        "cached_input_tokens": 2585344,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 26102,
+        "reasoning_output_tokens": 10024
+      },
+      "usage_records": 45,
+      "assistant_records_without_tokens": 0,
+      "provenance": "Codex cumulative session counters, including native guardian review overhead where present.",
+      "api_price": {
+        "currency": "USD",
+        "pricing_as_of": "2026-11-03",
+        "rate_key": "openai/gpt-6.2-astra",
+        "source_urls": [
+          "https://openrouter.ai/api/v1/models",
+          "https://openrouter.ai/openai/gpt-6.2-astra-pro"
+        ],
+        "route_basis": "OpenRouter listing for openai/gpt-6.2-astra-pro, the model the mailer run called. The organizer run used gpt-6.2-astra through Codex with a ChatGPT sign-in, which has no per-token bill; OpenRouter listed both models at the same input and output rates.",
+        "assumptions": [
+          "Standard/global published reference route; no batch, priority, geographic, tax or payment-fee adjustment.",
+          "Inclusive input minus cache-read minus cache-write gives ordinary input. Reasoning is already part of output and is not added again."
+        ],
+        "usd": 2.6263136,
+        "usd_low": 2.6263136,
+        "usd_high": 2.6263136,
+        "available": true,
+        "max_request_input_tokens": 78284,
+        "request_pricing_groups": {
+          "standard": 45,
+          "default": 45
+        },
+        "measured_cache_write_ttl_tokens": {},
+        "unknown_cache_write_ttl_tokens": 0
+      }
+    },
+    "ergo-dimm": {
+      "model": "amazon/ergo-1.0",
+      "engine": "opencode",
+      "tokens": {
+        "input_tokens": 18631488,
+        "cached_input_tokens": 18138218,
+        "cache_write_input_tokens": 492866,
+        "output_tokens": 586015,
+        "reasoning_output_tokens": 515999
+      },
+      "usage_records": 101,
+      "assistant_records_without_tokens": 1,
+      "provenance": "OpenCode persisted assistant token counters.",
+      "api_price": {
+        "currency": "USD",
+        "pricing_as_of": "2026-11-03",
+        "rate_key": "amazon/ergo-1.0",
+        "source_urls": [
+          "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "https://openrouter.ai/api/v1/models/amazon/ergo-1.0/endpoints"
+        ],
+        "route_basis": "Amazon Bedrock, the only provider the benchmark route allowed (lab gateway pinned to amazon-bedrock, no fallback).",
+        "assumptions": [
+          "Standard/global published reference route; no batch, priority, geographic, tax or payment-fee adjustment.",
+          "Inclusive input minus cache-read minus cache-write gives ordinary input. Reasoning is already part of output and is not added again.",
+          "Unknown cache-write retention: report lower/upper published TTL rates, not a precise single price.",
+          "Only persisted measured tokens are priced; requests lacking token counters cannot be included."
+        ],
+        "usd": 2.91867804,
+        "usd_low": 2.91867804,
+        "usd_high": 2.91867804,
+        "available": true,
+        "max_request_input_tokens": 292895,
+        "request_pricing_groups": {
+          "standard": 101,
+          "default": 101
+        },
+        "measured_cache_write_ttl_tokens": {},
+        "unknown_cache_write_ttl_tokens": 492866
+      }
+    },
+    "ergo-gridfinity": {
+      "model": "amazon/ergo-1.0",
+      "engine": "opencode",
+      "tokens": {
+        "input_tokens": 10879142,
+        "cached_input_tokens": 10500418,
+        "cache_write_input_tokens": 378400,
+        "output_tokens": 405657,
+        "reasoning_output_tokens": 357569
+      },
+      "usage_records": 81,
+      "assistant_records_without_tokens": 2,
+      "provenance": "OpenCode persisted assistant token counters.",
+      "api_price": {
+        "currency": "USD",
+        "pricing_as_of": "2026-11-03",
+        "rate_key": "amazon/ergo-1.0",
+        "source_urls": [
+          "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "https://openrouter.ai/api/v1/models/amazon/ergo-1.0/endpoints"
+        ],
+        "route_basis": "Amazon Bedrock, the only provider the benchmark route allowed (lab gateway pinned to amazon-bedrock, no fallback).",
+        "assumptions": [
+          "Standard/global published reference route; no batch, priority, geographic, tax or payment-fee adjustment.",
+          "Inclusive input minus cache-read minus cache-write gives ordinary input. Reasoning is already part of output and is not added again.",
+          "Unknown cache-write retention: report lower/upper published TTL rates, not a precise single price.",
+          "Only persisted measured tokens are priced; requests lacking token counters cannot be included."
+        ],
+        "usd": 2.00530754,
+        "usd_low": 2.00530754,
+        "usd_high": 2.00530754,
+        "available": true,
+        "max_request_input_tokens": 222051,
+        "request_pricing_groups": {
+          "standard": 81,
+          "default": 81
+        },
+        "measured_cache_write_ttl_tokens": {},
+        "unknown_cache_write_ttl_tokens": 378400
+      }
+    },
+    "kimi31-dimm": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "engine": "opencode",
+      "tokens": {
+        "input_tokens": 7439985,
+        "cached_input_tokens": 7232368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 66712,
+        "reasoning_output_tokens": 36337
+      },
+      "usage_records": 113,
+      "assistant_records_without_tokens": 0,
+      "provenance": "OpenCode persisted assistant token counters.",
+      "api_price": {
+        "currency": "USD",
+        "pricing_as_of": "2026-11-03",
+        "rate_key": "moonshotai/kimi-k3.1-pro",
+        "source_urls": [
+          "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints",
+          "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
+        ],
+        "route_basis": "Moonshot AI first-party endpoint, the only provider the benchmark route allowed (cheapest tier first, no fallback).",
+        "assumptions": [
+          "Standard/global published reference route; no batch, priority, geographic, tax or payment-fee adjustment.",
+          "Inclusive input minus cache-read minus cache-write gives ordinary input. Reasoning is already part of output and is not added again."
+        ],
+        "usd": 2.5288276,
+        "usd_low": 2.5288276,
+        "usd_high": 2.5288276,
+        "available": true,
+        "max_request_input_tokens": 108336,
+        "request_pricing_groups": {
+          "standard": 113,
+          "default": 113
+        },
+        "measured_cache_write_ttl_tokens": {},
+        "unknown_cache_write_ttl_tokens": 0
+      }
+    },
+    "kimi31-gridfinity": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "engine": "opencode",
+      "tokens": {
+        "input_tokens": 9734751,
+        "cached_input_tokens": 9310824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 83712,
+        "reasoning_output_tokens": 48892
+      },
+      "usage_records": 89,
+      "assistant_records_without_tokens": 0,
+      "provenance": "OpenCode persisted assistant token counters.",
+      "api_price": {
+        "currency": "USD",
+        "pricing_as_of": "2026-11-03",
+        "rate_key": "moonshotai/kimi-k3.1-pro",
+        "source_urls": [
+          "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints",
+          "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
+        ],
+        "route_basis": "Moonshot AI first-party endpoint, the only provider the benchmark route allowed (cheapest tier first, no fallback).",
+        "assumptions": [
+          "Standard/global published reference route; no batch, priority, geographic, tax or payment-fee adjustment.",
+          "Inclusive input minus cache-read minus cache-write gives ordinary input. Reasoning is already part of output and is not added again."
+        ],
+        "usd": 3.5471388,
+        "usd_low": 3.5471388,
+        "usd_high": 3.5471388,
+        "available": true,
+        "max_request_input_tokens": 159377,
+        "request_pricing_groups": {
+          "standard": 89,
+          "default": 89
+        },
+        "measured_cache_write_ttl_tokens": {},
+        "unknown_cache_write_ttl_tokens": 0
+      }
+    },
+    "carbon-dimm": {
+      "model": "google/gemini-4-carbon",
+      "engine": "opencode",
+      "tokens": {
+        "input_tokens": 7753478,
+        "cached_input_tokens": 7299459,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 98773,
+        "reasoning_output_tokens": 36
+      },
+      "usage_records": 63,
+      "assistant_records_without_tokens": 0,
+      "provenance": "OpenCode persisted assistant token counters.",
+      "api_price": {
+        "currency": "USD",
+        "pricing_as_of": "2026-11-03",
+        "rate_key": "google/gemini-4-carbon",
+        "source_urls": [
+          "https://openrouter.ai/api/v1/models/google/gemini-4-carbon/endpoints",
+          "https://openrouter.ai/google/gemini-4-carbon"
+        ],
+        "route_basis": "Google Vertex global standard tier, the only provider the benchmark route allowed (zero retention, cheapest tier first, no fallback).",
+        "assumptions": [
+          "Standard/global published reference route; no batch, priority, geographic, tax or payment-fee adjustment.",
+          "Inclusive input minus cache-read minus cache-write gives ordinary input. Reasoning is already part of output and is not added again."
+        ],
+        "usd": 5.2514278,
+        "usd_low": 5.2514278,
+        "usd_high": 5.2514278,
+        "available": true,
+        "max_request_input_tokens": 199773,
+        "request_pricing_groups": {
+          "standard": 63,
+          "default": 63
+        },
+        "measured_cache_write_ttl_tokens": {},
+        "unknown_cache_write_ttl_tokens": 0
+      }
+    },
+    "carbon-gridfinity": {
+      "model": "google/gemini-4-carbon",
+      "engine": "opencode",
+      "tokens": {
+        "input_tokens": 5362072,
+        "cached_input_tokens": 5029494,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 64780,
+        "reasoning_output_tokens": 194
+      },
+      "usage_records": 76,
+      "assistant_records_without_tokens": 0,
+      "provenance": "OpenCode persisted assistant token counters.",
+      "api_price": {
+        "currency": "USD",
+        "pricing_as_of": "2026-11-03",
+        "rate_key": "google/gemini-4-carbon",
+        "source_urls": [
+          "https://openrouter.ai/api/v1/models/google/gemini-4-carbon/endpoints",
+          "https://openrouter.ai/google/gemini-4-carbon"
+        ],
+        "route_basis": "Google Vertex global standard tier, the only provider the benchmark route allowed (zero retention, cheapest tier first, no fallback).",
+        "assumptions": [
+          "Standard/global published reference route; no batch, priority, geographic, tax or payment-fee adjustment.",
+          "Inclusive input minus cache-read minus cache-write gives ordinary input. Reasoning is already part of output and is not added again."
+        ],
+        "usd": 3.6318108,
+        "usd_low": 3.6318108,
+        "usd_high": 3.6318108,
+        "available": true,
+        "max_request_input_tokens": 163795,
+        "request_pricing_groups": {
+          "standard": 76,
+          "default": 76
+        },
+        "measured_cache_write_ttl_tokens": {},
+        "unknown_cache_write_ttl_tokens": 0
+      }
     }
   },
   "models": {
@@ -1661,9 +1978,101 @@
         ],
         "rate_key": "gemini-4-hydrogen"
       }
+    },
+    "openai/gpt-6.2-astra": {
+      "runs": 2,
+      "tokens": {
+        "input_tokens": 3255585,
+        "cached_input_tokens": 3032522,
+        "cache_write_input_tokens": 5035,
+        "output_tokens": 40203,
+        "reasoning_output_tokens": 15426
+      },
+      "api_price": {
+        "currency": "USD",
+        "pricing_as_of": "2026-11-03",
+        "usd": 4.6157028,
+        "usd_low": 4.6157028,
+        "usd_high": 4.6157028,
+        "available": true,
+        "source_urls": [
+          "https://openrouter.ai/api/v1/models",
+          "https://openrouter.ai/openai/gpt-6.2-astra-pro"
+        ],
+        "rate_key": "openai/gpt-6.2-astra"
+      }
+    },
+    "amazon/ergo-1.0": {
+      "runs": 2,
+      "tokens": {
+        "input_tokens": 29510630,
+        "cached_input_tokens": 28638636,
+        "cache_write_input_tokens": 871266,
+        "output_tokens": 991672,
+        "reasoning_output_tokens": 873568
+      },
+      "api_price": {
+        "currency": "USD",
+        "pricing_as_of": "2026-11-03",
+        "usd": 4.92398558,
+        "usd_low": 4.92398558,
+        "usd_high": 4.92398558,
+        "available": true,
+        "source_urls": [
+          "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "https://openrouter.ai/api/v1/models/amazon/ergo-1.0/endpoints"
+        ],
+        "rate_key": "amazon/ergo-1.0"
+      }
+    },
+    "moonshotai/kimi-k3.1-pro": {
+      "runs": 2,
+      "tokens": {
+        "input_tokens": 17174736,
+        "cached_input_tokens": 16543192,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 150424,
+        "reasoning_output_tokens": 85229
+      },
+      "api_price": {
+        "currency": "USD",
+        "pricing_as_of": "2026-11-03",
+        "usd": 6.0759664,
+        "usd_low": 6.0759664,
+        "usd_high": 6.0759664,
+        "available": true,
+        "source_urls": [
+          "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints",
+          "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
+        ],
+        "rate_key": "moonshotai/kimi-k3.1-pro"
+      }
+    },
+    "google/gemini-4-carbon": {
+      "runs": 2,
+      "tokens": {
+        "input_tokens": 13115550,
+        "cached_input_tokens": 12328953,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 163553,
+        "reasoning_output_tokens": 230
+      },
+      "api_price": {
+        "currency": "USD",
+        "pricing_as_of": "2026-11-03",
+        "usd": 8.8832386,
+        "usd_low": 8.8832386,
+        "usd_high": 8.8832386,
+        "available": true,
+        "source_urls": [
+          "https://openrouter.ai/api/v1/models/google/gemini-4-carbon/endpoints",
+          "https://openrouter.ai/google/gemini-4-carbon"
+        ],
+        "rate_key": "google/gemini-4-carbon"
+      }
     }
   },
-  "total_api_price_usd": 86.67532249,
+  "total_api_price_usd": 111.17421587,
   "price_reference": "api-price-reference.json",
   "display_methodology": "Calculated from measured counters using published Standard/global reference rates. Context tiers apply per request; cache and reasoning subsets are not counted twice. Claude cache writes use the measured one-hour TTL. Harness-review tokens use the tested model\u2019s rate. Tokenizers vary; missing counters, tools, storage time, taxes and fees are excluded.",
   "display_token_notes": "Measured counters accumulate across requests. Cache reads/writes are input subsets; reported reasoning is an output subset. Rates, sources and context/cache assumptions appear in the pricing details and reference."

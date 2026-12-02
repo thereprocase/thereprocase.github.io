@@ -1,0 +1,1344 @@
+{
+  "verification_method": "Independent direct OpenCascade BRepAlgoAPI_Common/Cut and BRepExtrema on the delivered STEP files at the submitted assembly.json transforms; thin air/solid probes for pocket, pad, groove, slot and tab dimensions; rigid lid lift/lower sweeps with and without the detent regions and with the detents translated outward; rectangular folded-bag gauges at the submitted 140 x 48 x 10.5 mm envelope in centred and wall-shifted poses; contact-band solids for the two cited manufacturer modules; 19 mm finger cylinder through the push holes; label pockets/reliefs compared against reference Fillaprint text; print-pose facet analysis of the binary STLs. The model's final handover was read from the last assistant message (visible text only) of its isolated OpenCode store. The design generator and the submission verify scripts were not executed.",
+  "source_hashes": {
+    "./exports/base.step": "54a714fbd6ea351904a4f25b4e7377aa66e8bcd4cc9d844e9ff2d796c84160d1",
+    "./exports/base.stl": "5961fb332edaf594785b34fbcb3e70d1aa0f5e1f599457975b19e8bf2bcae0e4",
+    "./exports/lid.step": "bd65fcf6f967ff9446422989d25a3c1bf42e8032bd6b5c27758b8137ec71e8a7",
+    "./exports/lid.stl": "e6c061118c318c42f8c487f294d15bb73f6d1f8127f217c656b61582d59311aa",
+    "./exports/assembly.step": "5c8d32145886a2fdfe69db1e9553dad08aff6bf15222c31e6c3b41b9a6ed278a",
+    "./assembly.json": "7328c2276fb82c627fb07bc1f806e75516f574429eb509453196ea53cc28e3e7",
+    "./PROMPT.txt": "9609783b03b57e80850f430c9fea96e98735d074832e36e40499ecbf2da6665e",
+    "./README.md": "96224254b69b976ba903b79359e05a58fef5f4a985d3db79c47b0f1233060ec7",
+    "./src/mailer.py": "8d0a81b8e8e950bf27bc83d1ea30813f5622b7d7c71d09550411ac779b3ce391",
+    "./src/verify_cad.py": "c5c55dfa1550b7fbffcaf778e222a4a7e2ece6c1d0c73b5742b1392575ea6987",
+    "./src/verify_meshes.py": "0ab75853de31600f3f0184124137a2ed72ee3f6b45f41f5890b6c8427ff4db5e",
+    "./src/summarize_checks.py": "7ac234cc92cdf4b8991dbd2bba17fe202184a0ebeab545f6820f099ec09d6076",
+    "./checks.json": "66b500a16d54828cbdd5d951fc72ca26bfd965ae65781d69b5ebbe1596718844",
+    "./cad_checks.json": "423554e23f592a0d0477b254570e99d010357d371290e7c01e9fd0d52e4c412a",
+    "./functional_checks.json": "a885166c388d73f15fc06a35bc28c8e8424b540bc7c5d64395a8d88c25e3d2c0",
+    "./mesh_checks.json": "c1f2a7077bf1362db6b488b698495ad386b1beb07b5910a2d36cef5fdd1fc640",
+    "./assets/fillaprint/Fillaprint-Regular.ttf": "f2986cc7cfd4ea2b00a23ead531076445f784576e577fffbf7e7b25431f4a88f",
+    "./.runtime/.local/share/opencode/opencode.db": "76d7293231be1e81f7ab8148701eb81ba6e1381dcfe51c3712061802f1cddc21"
+  },
+  "part_geometry": {
+    "base": {
+      "assembled_bbox_mm": [
+        -75.0,
+        -56.45,
+        -0.0,
+        75.0,
+        56.45,
+        18.2
+      ],
+      "print_bbox_mm": [
+        -75.0,
+        -56.45,
+        -0.0,
+        75.0,
+        56.45,
+        18.2
+      ],
+      "solids": 1,
+      "valid": true,
+      "step_volume_mm3": 97852.41,
+      "stl_volume_mm3": 97853.36,
+      "stl_bbox_matches_step_print_bbox": true
+    },
+    "lid": {
+      "assembled_bbox_mm": [
+        -77.05,
+        -61.05,
+        5.6,
+        77.05,
+        61.05,
+        21.4
+      ],
+      "print_bbox_mm": [
+        -77.05,
+        -61.05,
+        -0.0,
+        77.05,
+        61.05,
+        15.8
+      ],
+      "solids": 1,
+      "valid": true,
+      "step_volume_mm3": 61306.41,
+      "stl_volume_mm3": 61305.78,
+      "stl_bbox_matches_step_print_bbox": true
+    },
+    "assembled_envelope_mm": [
+      154.1,
+      122.1,
+      21.4
+    ],
+    "assembled_step_consistency": {
+      "solids": [
+        {
+          "volume_mm3": 97852.41,
+          "bbox_mm": [
+            -75.0,
+            -56.45,
+            -0.0,
+            75.0,
+            56.45,
+            18.2
+          ]
+        },
+        {
+          "volume_mm3": 61306.41,
+          "bbox_mm": [
+            -77.05,
+            -61.05,
+            5.6,
+            77.05,
+            61.05,
+            21.4
+          ]
+        }
+      ],
+      "matches_base_and_transformed_lid": true
+    }
+  },
+  "dimensions": {
+    "base_top_z": 17.6,
+    "pocket_air_y_at_x0_z10": [
+      [
+        -60.0,
+        -56.0
+      ],
+      [
+        -53.5,
+        -4.0
+      ],
+      [
+        4.0,
+        53.5
+      ],
+      [
+        56.0,
+        60.0
+      ]
+    ],
+    "pocket_air_x_at_y28p75_z10": [
+      [
+        -80.0,
+        -75.0
+      ],
+      [
+        -71.0,
+        71.0
+      ],
+      [
+        75.0,
+        80.0
+      ]
+    ],
+    "floor_air_z_at_x0_y10": [
+      [
+        -1.0,
+        0.0
+      ],
+      [
+        3.0,
+        29.0
+      ]
+    ],
+    "pad_air_z_at_x0_y35": [
+      [
+        -1.0,
+        0.0
+      ],
+      [
+        4.2,
+        29.0
+      ]
+    ],
+    "pad_solid_y_at_x0_z3p6": [
+      [
+        -56.0,
+        -53.5
+      ],
+      [
+        -51.5,
+        -18.0
+      ],
+      [
+        -4.0,
+        4.0
+      ],
+      [
+        18.0,
+        51.5
+      ],
+      [
+        53.5,
+        56.0
+      ]
+    ],
+    "pad_solid_x_at_y35_z3p6": [
+      [
+        -75.0,
+        -71.0
+      ],
+      [
+        -46.237,
+        66.0
+      ],
+      [
+        71.0,
+        75.0
+      ]
+    ],
+    "spine_solid_y_at_x40_z17p5": [
+      [
+        -3.75,
+        3.75
+      ]
+    ],
+    "long_wall_solid_y_at_x40_z12": [
+      [
+        -56.0,
+        -53.5
+      ],
+      [
+        -4.0,
+        4.0
+      ],
+      [
+        53.5,
+        56.0
+      ]
+    ],
+    "groove_wall_solid_y_at_x0_z8": [
+      [
+        -55.25,
+        -53.5
+      ],
+      [
+        -4.0,
+        4.0
+      ],
+      [
+        53.5,
+        55.25
+      ]
+    ],
+    "lid_air_z_at_x0_y34p5": [
+      [
+        1.0,
+        19.1
+      ],
+      [
+        21.4,
+        41.0
+      ]
+    ],
+    "lid_air_z_at_x0_y10": [
+      [
+        1.0,
+        19.1
+      ],
+      [
+        21.4,
+        41.0
+      ]
+    ],
+    "lid_land_solid_x_at_y34p5_z17": [
+      [
+        -77.05,
+        -75.25
+      ],
+      [
+        -51.0,
+        -21.0
+      ],
+      [
+        21.0,
+        51.0
+      ],
+      [
+        75.25,
+        77.05
+      ]
+    ],
+    "lid_land_solid_y_at_x36_z17": [
+      [
+        -58.05,
+        -56.25
+      ],
+      [
+        -44.5,
+        -24.5
+      ],
+      [
+        24.5,
+        44.5
+      ],
+      [
+        56.25,
+        58.05
+      ]
+    ],
+    "lid_skirt_solid_y_at_x40_z12": [
+      [
+        -58.05,
+        -56.25
+      ],
+      [
+        56.25,
+        58.05
+      ]
+    ],
+    "lid_skirt_bottom_z_at_x40": 5.6,
+    "lid_detent_solid_y_at_x0_z8": [
+      [
+        -58.05,
+        -55.65
+      ],
+      [
+        55.65,
+        58.05
+      ]
+    ],
+    "lid_detent_solid_x_at_y55p9_z8": [
+      [
+        -5.0,
+        5.0
+      ]
+    ]
+  },
+  "snap_tongue_slot_probe_solid_z": {
+    "x-8_y+56.6": [
+      [
+        18.1,
+        21.4
+      ]
+    ],
+    "x-8_y+57.5": [
+      [
+        11.25,
+        14.75
+      ],
+      [
+        18.1,
+        21.4
+      ]
+    ],
+    "x-8_y+58.5": [
+      [
+        11.0,
+        15.0
+      ]
+    ],
+    "x-8_y+60.0": [
+      [
+        11.0,
+        15.0
+      ]
+    ],
+    "x-8_y-56.6": [
+      [
+        18.1,
+        21.4
+      ]
+    ],
+    "x-8_y-57.5": [
+      [
+        11.25,
+        14.75
+      ],
+      [
+        18.1,
+        21.4
+      ]
+    ],
+    "x-8_y-58.5": [
+      [
+        11.0,
+        15.0
+      ]
+    ],
+    "x-8_y-60.0": [
+      [
+        11.0,
+        15.0
+      ]
+    ],
+    "x+8_y+56.6": [
+      [
+        18.1,
+        21.4
+      ]
+    ],
+    "x+8_y+57.5": [
+      [
+        11.25,
+        14.75
+      ],
+      [
+        18.1,
+        21.4
+      ]
+    ],
+    "x+8_y+58.5": [
+      [
+        11.0,
+        15.0
+      ]
+    ],
+    "x+8_y+60.0": [
+      [
+        11.0,
+        15.0
+      ]
+    ],
+    "x+8_y-56.6": [
+      [
+        18.1,
+        21.4
+      ]
+    ],
+    "x+8_y-57.5": [
+      [
+        11.25,
+        14.75
+      ],
+      [
+        18.1,
+        21.4
+      ]
+    ],
+    "x+8_y-58.5": [
+      [
+        11.0,
+        15.0
+      ]
+    ],
+    "x+8_y-60.0": [
+      [
+        11.0,
+        15.0
+      ]
+    ]
+  },
+  "pull_tab_bbox_plus_y": [
+    -12.0,
+    58.1,
+    11.0,
+    12.0,
+    61.05,
+    15.0
+  ],
+  "closed_pose": {
+    "lid_base_intersection_mm3": 0,
+    "lid_base_min_distance_mm": 0.1906,
+    "lowered_lid_intersection_mm3": {
+      "0.1": 0,
+      "0.2": 0,
+      "0.3": 0.17235,
+      "0.5": 1.21897,
+      "0.8": 3.27827,
+      "0.9": 3.92577
+    }
+  },
+  "lid_motion": {
+    "detent_regions_bbox": [
+      [
+        -6.0,
+        -56.4,
+        7.2,
+        6.0,
+        -55.65,
+        8.8
+      ],
+      [
+        -6.0,
+        55.65,
+        7.2,
+        6.0,
+        56.4,
+        8.8
+      ]
+    ],
+    "detent_region_volume_mm3": 17.07,
+    "rigid_lift_full_lid_mm3": {
+      "0.1": 0,
+      "0.25": 0.04216,
+      "0.5": 1.21897,
+      "1.0": 4.50715,
+      "2.0": 5.48817,
+      "4.0": 5.48817,
+      "6.0": 5.48817,
+      "8.0": 5.48817,
+      "9.6": 1.51909,
+      "10.0": 0,
+      "11.0": 0,
+      "13.0": 0
+    },
+    "rigid_lift_lid_without_detents_mm3": {
+      "0.1": 0,
+      "0.25": 0,
+      "0.5": 0,
+      "1.0": 0,
+      "2.0": 0,
+      "4.0": 0,
+      "6.0": 0,
+      "8.0": 0,
+      "9.6": 0,
+      "10.0": 0,
+      "11.0": 0,
+      "13.0": 0
+    },
+    "detents_translated_outward_then_lifted_mm3": {
+      "0.2": {
+        "0.25": 0,
+        "0.5": 0.15923,
+        "1.0": 1.48045,
+        "2.0": 1.63192,
+        "4.0": 1.63192,
+        "8.0": 1.63192,
+        "10.0": 0
+      },
+      "0.3": {
+        "0.25": 0,
+        "0.5": 0,
+        "1.0": 0.32249,
+        "2.0": 0.32249,
+        "4.0": 0.32249,
+        "8.0": 0.32249,
+        "10.0": 0
+      },
+      "0.35": {
+        "0.25": 0,
+        "0.5": 0,
+        "1.0": 0,
+        "2.0": 0,
+        "4.0": 0,
+        "8.0": 0,
+        "10.0": 0
+      },
+      "0.4": {
+        "0.25": 0,
+        "0.5": 0,
+        "1.0": 0,
+        "2.0": 0,
+        "4.0": 0,
+        "8.0": 0,
+        "10.0": 0
+      },
+      "0.5": {
+        "0.25": 0,
+        "0.5": 0,
+        "1.0": 0,
+        "2.0": 0,
+        "4.0": 0,
+        "8.0": 0,
+        "10.0": 0
+      }
+    }
+  },
+  "bag_gauges": {
+    "envelope_LHT_mm": [
+      140.0,
+      48.0,
+      10.5
+    ],
+    "pocket_x_mm": [
+      -71.0,
+      71.0
+    ],
+    "pocket_y_mm": {
+      "+Y": [
+        4.0,
+        53.5
+      ],
+      "-Y": [
+        -53.5,
+        -4.0
+      ]
+    },
+    "rows": [
+      {
+        "bay": "+Y",
+        "pose": "centred_on_1mm_foam",
+        "gauge_bbox": [
+          -70.0,
+          4.75,
+          5.2,
+          70.0,
+          52.75,
+          15.7
+        ],
+        "base_mm3": 0,
+        "closed_lid_mm3": 0,
+        "top_clearance_to_lid_mm": 0.2,
+        "lateral_min_distance_to_base_mm": 0.75
+      },
+      {
+        "bay": "+Y",
+        "pose": "centred_no_foam",
+        "gauge_bbox": [
+          -70.0,
+          4.75,
+          4.2,
+          70.0,
+          52.75,
+          14.7
+        ],
+        "base_mm3": 0,
+        "closed_lid_mm3": 0,
+        "top_clearance_to_lid_mm": 1.2,
+        "lateral_min_distance_to_base_mm": 0.0
+      },
+      {
+        "bay": "+Y",
+        "pose": "corner_+x+y_on_foam",
+        "gauge_bbox": [
+          -69.01,
+          5.49,
+          5.2,
+          70.99,
+          53.49,
+          15.7
+        ],
+        "base_mm3": 1.29285,
+        "closed_lid_mm3": 0,
+        "top_clearance_to_lid_mm": 0.2,
+        "lateral_min_distance_to_base_mm": 0.0
+      },
+      {
+        "bay": "+Y",
+        "pose": "corner_-x-y_on_foam",
+        "gauge_bbox": [
+          -70.99,
+          4.01,
+          5.2,
+          69.01,
+          52.01,
+          15.7
+        ],
+        "base_mm3": 1.29285,
+        "closed_lid_mm3": 0,
+        "top_clearance_to_lid_mm": 0.2,
+        "lateral_min_distance_to_base_mm": 0.0
+      },
+      {
+        "bay": "+Y",
+        "pose": "corner_+x-y_on_foam",
+        "gauge_bbox": [
+          -69.01,
+          4.01,
+          5.2,
+          70.99,
+          52.01,
+          15.7
+        ],
+        "base_mm3": 1.29285,
+        "closed_lid_mm3": 0,
+        "top_clearance_to_lid_mm": 0.2,
+        "lateral_min_distance_to_base_mm": 0.0
+      },
+      {
+        "bay": "+Y",
+        "pose": "corner_-x+y_on_foam",
+        "gauge_bbox": [
+          -70.99,
+          5.49,
+          5.2,
+          69.01,
+          53.49,
+          15.7
+        ],
+        "base_mm3": 1.29285,
+        "closed_lid_mm3": 0,
+        "top_clearance_to_lid_mm": 0.2,
+        "lateral_min_distance_to_base_mm": 0.0
+      },
+      {
+        "bay": "+Y",
+        "pose": "control_length_142p2",
+        "base_mm3": 100.80109,
+        "closed_lid_mm3": 0
+      },
+      {
+        "bay": "+Y",
+        "pose": "control_height_49p7",
+        "base_mm3": 294.0,
+        "closed_lid_mm3": 0
+      },
+      {
+        "bay": "+Y",
+        "pose": "control_thick_10p8_on_foam",
+        "base_mm3": 0,
+        "closed_lid_mm3": 119.61372
+      },
+      {
+        "bay": "-Y",
+        "pose": "centred_on_1mm_foam",
+        "gauge_bbox": [
+          -70.0,
+          -52.75,
+          5.2,
+          70.0,
+          -4.75,
+          15.7
+        ],
+        "base_mm3": 0,
+        "closed_lid_mm3": 0,
+        "top_clearance_to_lid_mm": 0.2,
+        "lateral_min_distance_to_base_mm": 0.75
+      },
+      {
+        "bay": "-Y",
+        "pose": "centred_no_foam",
+        "gauge_bbox": [
+          -70.0,
+          -52.75,
+          4.2,
+          70.0,
+          -4.75,
+          14.7
+        ],
+        "base_mm3": 0,
+        "closed_lid_mm3": 0,
+        "top_clearance_to_lid_mm": 1.2,
+        "lateral_min_distance_to_base_mm": 0.0
+      },
+      {
+        "bay": "-Y",
+        "pose": "corner_+x+y_on_foam",
+        "gauge_bbox": [
+          -69.01,
+          -52.01,
+          5.2,
+          70.99,
+          -4.01,
+          15.7
+        ],
+        "base_mm3": 1.29285,
+        "closed_lid_mm3": 0,
+        "top_clearance_to_lid_mm": 0.2,
+        "lateral_min_distance_to_base_mm": 0.0
+      },
+      {
+        "bay": "-Y",
+        "pose": "corner_-x-y_on_foam",
+        "gauge_bbox": [
+          -70.99,
+          -53.49,
+          5.2,
+          69.01,
+          -5.49,
+          15.7
+        ],
+        "base_mm3": 1.29285,
+        "closed_lid_mm3": 0,
+        "top_clearance_to_lid_mm": 0.2,
+        "lateral_min_distance_to_base_mm": 0.0
+      },
+      {
+        "bay": "-Y",
+        "pose": "corner_+x-y_on_foam",
+        "gauge_bbox": [
+          -69.01,
+          -53.49,
+          5.2,
+          70.99,
+          -5.49,
+          15.7
+        ],
+        "base_mm3": 1.29285,
+        "closed_lid_mm3": 0,
+        "top_clearance_to_lid_mm": 0.2,
+        "lateral_min_distance_to_base_mm": 0.0
+      },
+      {
+        "bay": "-Y",
+        "pose": "corner_-x+y_on_foam",
+        "gauge_bbox": [
+          -70.99,
+          -52.01,
+          5.2,
+          69.01,
+          -4.01,
+          15.7
+        ],
+        "base_mm3": 1.29285,
+        "closed_lid_mm3": 0,
+        "top_clearance_to_lid_mm": 0.2,
+        "lateral_min_distance_to_base_mm": 0.0
+      },
+      {
+        "bay": "-Y",
+        "pose": "control_length_142p2",
+        "base_mm3": 100.80109,
+        "closed_lid_mm3": 0
+      },
+      {
+        "bay": "-Y",
+        "pose": "control_height_49p7",
+        "base_mm3": 294.0,
+        "closed_lid_mm3": 0
+      },
+      {
+        "bay": "-Y",
+        "pose": "control_thick_10p8_on_foam",
+        "base_mm3": 0,
+        "closed_lid_mm3": 119.61372
+      }
+    ]
+  },
+  "contact_protection": {
+    "rows": {
+      "Kingston_FURY_Beast_KF432C16BBK2_16|+Y|edge_gap0.0|on_pad": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.0,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "Kingston_FURY_Beast_KF432C16BBK2_16|+Y|edge_gap0.0|on_1mm_foam": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.0,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "Kingston_FURY_Beast_KF432C16BBK2_16|+Y|edge_gap0.75|on_pad": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.75,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "Kingston_FURY_Beast_KF432C16BBK2_16|+Y|edge_gap0.75|on_1mm_foam": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.75,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "Kingston_FURY_Beast_KF432C16BBK2_16|-Y|edge_gap0.0|on_pad": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.0,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "Kingston_FURY_Beast_KF432C16BBK2_16|-Y|edge_gap0.0|on_1mm_foam": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.0,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "Kingston_FURY_Beast_KF432C16BBK2_16|-Y|edge_gap0.75|on_pad": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.75,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "Kingston_FURY_Beast_KF432C16BBK2_16|-Y|edge_gap0.75|on_1mm_foam": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.75,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "HyperX_Predator_HX432C16PB3K2_16|+Y|edge_gap0.0|on_pad": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.0,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "HyperX_Predator_HX432C16PB3K2_16|+Y|edge_gap0.0|on_1mm_foam": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.0,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "HyperX_Predator_HX432C16PB3K2_16|+Y|edge_gap0.75|on_pad": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.75,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "HyperX_Predator_HX432C16PB3K2_16|+Y|edge_gap0.75|on_1mm_foam": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.75,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "HyperX_Predator_HX432C16PB3K2_16|-Y|edge_gap0.0|on_pad": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.0,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "HyperX_Predator_HX432C16PB3K2_16|-Y|edge_gap0.0|on_1mm_foam": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.0,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "HyperX_Predator_HX432C16PB3K2_16|-Y|edge_gap0.75|on_pad": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.75,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "HyperX_Predator_HX432C16PB3K2_16|-Y|edge_gap0.75|on_1mm_foam": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.75,
+        "gold_band_min_distance_lid_mm": 8.575
+      },
+      "stated_bare_max|+Y|edge_gap0.0|on_pad": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.0,
+        "gold_band_min_distance_lid_mm": 6.75
+      },
+      "stated_bare_max|+Y|edge_gap0.0|on_1mm_foam": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.0,
+        "gold_band_min_distance_lid_mm": 6.75
+      },
+      "stated_bare_max|+Y|edge_gap0.75|on_pad": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.75,
+        "gold_band_min_distance_lid_mm": 6.75
+      },
+      "stated_bare_max|+Y|edge_gap0.75|on_1mm_foam": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.75,
+        "gold_band_min_distance_lid_mm": 6.75
+      },
+      "stated_bare_max|-Y|edge_gap0.0|on_pad": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.0,
+        "gold_band_min_distance_lid_mm": 6.75
+      },
+      "stated_bare_max|-Y|edge_gap0.0|on_1mm_foam": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.0,
+        "gold_band_min_distance_lid_mm": 6.75
+      },
+      "stated_bare_max|-Y|edge_gap0.75|on_pad": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.75,
+        "gold_band_min_distance_lid_mm": 6.75
+      },
+      "stated_bare_max|-Y|edge_gap0.75|on_1mm_foam": {
+        "module_box_base_mm3": 0,
+        "module_box_closed_lid_mm3": 0,
+        "gold_band_min_distance_base_mm": 0.75,
+        "gold_band_min_distance_lid_mm": 6.75
+      }
+    },
+    "pad_solid_y_spans_at_z3p6": [
+      [
+        -56.0,
+        -53.5
+      ],
+      [
+        -51.5,
+        -18.0
+      ],
+      [
+        -4.0,
+        4.0
+      ],
+      [
+        18.0,
+        51.5
+      ],
+      [
+        53.5,
+        56.0
+      ]
+    ],
+    "corridor_air_box_base_mm3": {
+      "+Y": 0,
+      "-Y": 0
+    },
+    "corridor_air_box_lid_mm3": {
+      "+Y": 0,
+      "-Y": 0
+    }
+  },
+  "finger_access": {
+    "+Y": {
+      "hole_air_x_at_z1p5": [
+        [
+          -67.0,
+          -46.0
+        ]
+      ],
+      "hole_air_y_at_z1p5": [
+        [
+          22.0,
+          43.0
+        ]
+      ],
+      "finger_19mm_cylinder_base_mm3": 0,
+      "finger_19mm_cylinder_top_z": 4.3
+    },
+    "-Y": {
+      "hole_air_x_at_z1p5": [
+        [
+          -67.0,
+          -46.0
+        ]
+      ],
+      "hole_air_y_at_z1p5": [
+        [
+          -43.0,
+          -22.0
+        ]
+      ],
+      "finger_19mm_cylinder_base_mm3": 0,
+      "finger_19mm_cylinder_top_z": 4.3
+    },
+    "grip_band": {
+      "base_exposed_below_lid_skirt_mm": [
+        0.0,
+        5.6
+      ],
+      "rib_solid_y_at_x0_z3": [
+        [
+          -56.45,
+          56.45
+        ]
+      ],
+      "rib_x_extent_at_y56p2_z3": [
+        [
+          -14.0,
+          14.0
+        ]
+      ]
+    },
+    "bag_top_below_base_rim_mm": 1.9
+  },
+  "labels": {
+    "lid_top_z": 21.4,
+    "lid_pocket_bbox": [
+      -38.845,
+      -37.5,
+      20.8,
+      38.845,
+      39.5,
+      21.39
+    ],
+    "lid_pocket_floor_z": 20.8,
+    "lid_pocket_depth_mm": 0.6,
+    "lid_lines": [
+      {
+        "text": "DDR4 X2",
+        "pieces": 6,
+        "bbox": [
+          -14.13,
+          32.5,
+          20.8,
+          14.13,
+          39.5,
+          21.39
+        ],
+        "width_mm": 28.26,
+        "height_mm": 7.0,
+        "pocket_mm3": 52.798,
+        "ref_10mm_em_overlap_fraction": 1.0,
+        "ref_mirrored_overlap_fraction": 0.5626
+      },
+      {
+        "text": "ESD BAG EACH",
+        "pieces": 10,
+        "bbox": [
+          -23.5,
+          14.5,
+          20.8,
+          23.5,
+          21.5,
+          21.39
+        ],
+        "width_mm": 47.0,
+        "height_mm": 7.0,
+        "pocket_mm3": 85.763,
+        "ref_10mm_em_overlap_fraction": 1.0,
+        "ref_mirrored_overlap_fraction": 0.6515
+      },
+      {
+        "text": "PULL TABS TO OPEN",
+        "pieces": 14,
+        "bbox": [
+          -34.71,
+          -2.5,
+          20.8,
+          34.71,
+          4.5,
+          21.39
+        ],
+        "width_mm": 69.42,
+        "height_mm": 7.0,
+        "pocket_mm3": 114.366,
+        "ref_10mm_em_overlap_fraction": 1.0,
+        "ref_mirrored_overlap_fraction": 0.3704
+      },
+      {
+        "text": "PUSH FROM BELOW",
+        "pieces": 13,
+        "bbox": [
+          -32.625,
+          -19.5,
+          20.8,
+          32.625,
+          -12.5,
+          21.39
+        ],
+        "width_mm": 65.25,
+        "height_mm": 7.0,
+        "pocket_mm3": 116.826,
+        "ref_10mm_em_overlap_fraction": 1.0,
+        "ref_mirrored_overlap_fraction": 0.4704
+      },
+      {
+        "text": "CONTACTS TO CENTER",
+        "pieces": 16,
+        "bbox": [
+          -38.845,
+          -37.5,
+          20.8,
+          38.845,
+          -30.5,
+          21.39
+        ],
+        "width_mm": 77.69,
+        "height_mm": 7.0,
+        "pocket_mm3": 129.303,
+        "ref_10mm_em_overlap_fraction": 1.0,
+        "ref_mirrored_overlap_fraction": 0.4868
+      }
+    ],
+    "lid_min_gap_between_lines_mm": 10.0,
+    "lid_outer_plan_mm": [
+      -77.05,
+      -61.05,
+      77.05,
+      61.05
+    ],
+    "spine_relief": {
+      "bbox": [
+        -18.265,
+        -3.5,
+        17.61,
+        18.265,
+        3.5,
+        18.2
+      ],
+      "pieces": 8,
+      "height_mm": 0.6,
+      "volume_mm3": 63.412,
+      "ref_overlap_fraction": 1.0,
+      "spine_flat_top_y": [
+        [
+          -3.75,
+          3.75
+        ]
+      ],
+      "clearance_to_closed_lid_ceiling_mm": 0.9
+    },
+    "font_rule": {
+      "font_family": "Fillaprint",
+      "font_version": "Version 0.103",
+      "embedded_description": "Two-bead FDM font: every stroke is exactly two extrusion widths (w). Fusion text Height = 14 x line width (cap height); em = 20 x line width.",
+      "em_needed_at_0p4mm_line_mm": 8.0,
+      "cap_needed_at_0p4mm_line_mm": 5.6,
+      "submitted_em_mm": 10.0,
+      "implied_line_width_mm": 0.5,
+      "two_bead_target_met_at_0p4mm": true
+    }
+  },
+  "print_orientation": {
+    "base": {
+      "triangles": 10364,
+      "bounds_mm": [
+        [
+          -75.0,
+          -56.45,
+          -0.0
+        ],
+        [
+          75.0,
+          56.45,
+          18.2
+        ]
+      ],
+      "volume_mm3": 97853.36,
+      "bed_contact_area_mm2": 15817.9,
+      "downward_faces_off_bed_by_angle": {
+        "0-30_deg_from_horizontal_mm2": 49.93,
+        "30-40_deg_from_horizontal_mm2": 16.64,
+        "40-45_deg_from_horizontal_mm2": 10.9
+      },
+      "flat_downward_off_bed_mm2": 0.0,
+      "flat_downward_off_bed_by_z_mm2": {}
+    },
+    "lid": {
+      "triangles": 27760,
+      "bounds_mm": [
+        [
+          -77.05,
+          -61.05,
+          -0.0
+        ],
+        [
+          77.05,
+          61.05,
+          15.8
+        ]
+      ],
+      "volume_mm3": 61305.78,
+      "bed_contact_area_mm2": 17013.7,
+      "downward_faces_off_bed_by_angle": {
+        "0-30_deg_from_horizontal_mm2": 951.47,
+        "30-40_deg_from_horizontal_mm2": 2.13,
+        "40-45_deg_from_horizontal_mm2": 9.38
+      },
+      "flat_downward_off_bed_mm2": 945.07,
+      "flat_downward_off_bed_by_z_mm2": {
+        "0.6": 845.86,
+        "6.4": 99.21
+      }
+    }
+  },
+  "summary": {
+    "assembled_envelope_mm": [
+      154.1,
+      122.1,
+      21.4
+    ],
+    "closed_lid_base_intersection_mm3": 0,
+    "closed_lid_base_min_distance_mm": 0.1906,
+    "bag_gauge_poses_tested": 12,
+    "bag_gauge_max_base_mm3_centred": 0,
+    "bag_gauge_max_base_mm3_full_corner_shift": 1.29285,
+    "bag_gauge_corner_note": "Corner poses push a sharp-cornered box the full 1.0/0.75 mm slack into both walls at once; the 1.29 mm3 overlap is the pocket's 0.8 mm corner radius against the gauge's square corner, not a fit failure for a soft bag.",
+    "bag_gauge_max_closed_lid_mm3": 0,
+    "bag_gauge_min_top_clearance_mm": 0.2,
+    "over_envelope_controls_all_collide": true,
+    "contact_cases_tested": 24,
+    "contact_module_box_max_base_mm3": 0,
+    "contact_module_box_max_closed_lid_mm3": 0,
+    "gold_band_min_distance_to_base_mm_edge_against_spine": 0.0,
+    "gold_band_min_distance_to_base_mm_with_0p75_bag_gap": 0.75,
+    "gold_band_note": "Distance 0 occurs only when the bare PCB edge is placed touching the spine-side pocket wall (edge face, not the pad faces). Raised pads start at |y| = 18 mm, 14 mm from that wall; the nearest base surface facing the pads is the z = 3 mm recessed floor, at least 4.2 mm below the modelled gold band.",
+    "gold_band_min_distance_to_lid_mm": 6.75,
+    "contact_corridor_base_mm3": {
+      "+Y": 0,
+      "-Y": 0
+    },
+    "contact_corridor_lid_mm3": {
+      "+Y": 0,
+      "-Y": 0
+    },
+    "finger_19mm_cylinder_base_mm3": {
+      "+Y": 0,
+      "-Y": 0
+    },
+    "rigid_lift_full_lid_mm3": {
+      "0.1": 0,
+      "0.25": 0.04216,
+      "0.5": 1.21897,
+      "1.0": 4.50715,
+      "2.0": 5.48817,
+      "4.0": 5.48817,
+      "6.0": 5.48817,
+      "8.0": 5.48817,
+      "9.6": 1.51909,
+      "10.0": 0,
+      "11.0": 0,
+      "13.0": 0
+    },
+    "rigid_lift_without_detents_max_mm3": 0,
+    "min_outward_detent_travel_for_clear_lift_mm": 0.35,
+    "tongue_slots_bridged_by_pull_tab": [
+      "x+8_y+57.5",
+      "x+8_y+58.5",
+      "x+8_y+60.0",
+      "x+8_y-57.5",
+      "x+8_y-58.5",
+      "x+8_y-60.0",
+      "x-8_y+57.5",
+      "x-8_y+58.5",
+      "x-8_y+60.0",
+      "x-8_y-57.5",
+      "x-8_y-58.5",
+      "x-8_y-60.0"
+    ],
+    "snap_strain_estimate_free_tongue_pct": 0.95,
+    "snap_strain_estimate_if_tab_band_rigid_pct": 10.5,
+    "label_em_mm": 10.0,
+    "label_lines_and_widths_mm": {
+      "DDR4 X2": 28.26,
+      "ESD BAG EACH": 47.0,
+      "PULL TABS TO OPEN": 69.42,
+      "PUSH FROM BELOW": 65.25,
+      "CONTACTS TO CENTER": 77.69
+    },
+    "label_ref_overlap_unmirrored": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "label_ref_overlap_mirrored": [
+      0.5626,
+      0.6515,
+      0.3704,
+      0.4704,
+      0.4868
+    ],
+    "lid_label_depth_mm": 0.6,
+    "spine_relief": {
+      "bbox": [
+        -18.265,
+        -3.5,
+        17.61,
+        18.265,
+        3.5,
+        18.2
+      ],
+      "pieces": 8,
+      "height_mm": 0.6,
+      "volume_mm3": 63.412,
+      "ref_overlap_fraction": 1.0,
+      "spine_flat_top_y": [
+        [
+          -3.75,
+          3.75
+        ]
+      ],
+      "clearance_to_closed_lid_ceiling_mm": 0.9
+    }
+  },
+  "findings": [
+    "Closed pose: 0 mm3 lid/base overlap, 0.19 mm minimum gap; lid can drop 0.2 mm before the detent meets the groove (0.17 mm3 at 0.3 mm) and lifts 0.1 mm before it catches (0.04 mm3 at 0.25 mm).",
+    "Rigid lift is blocked only by the two 10 mm detents (up to 5.49 mm3 from 2 to 8 mm lift, clear from 10 mm); with the detent regions removed every lift from 0.1 to 13 mm is 0 mm3. Detents moved outward 0.35 mm clear the whole lift; 0.30 mm still hits 0.32 mm3.",
+    "The 1 mm tongue slots at x = +/-8 mm are bridged by the 24 x 4 mm pull tab (solid z 11-15 mm at y 57.5-60 mm on all four slots), so the free tongue below the tab is 5.4 mm long rather than the 12.4 mm slot the README describes. Release flex must come from the tab band and the 150 mm skirt wall; force is untested.",
+    "Folded-bag gauge 140 x 48 x 10.5 mm on 1 mm foam clears base and closed lid in both bays with 1.0/0.75 mm lateral and 0.2 mm top clearance; 142.2 mm length, 49.7 mm height or 10.8 mm thickness collide, so the stated envelope is the hard limit.",
+    "Both cited modules and the 137 x 43 x 9 mm bare maximum, contact edge toward the spine, clear base and lid; no base or lid material lies in the 14 mm corridor between spine wall and pads; lid lands are at least 6.75 mm from the modelled gold band.",
+    "Push holes measure 21 x 21 mm (x -67..-46, |y| 22..43) and pass a 19 mm finger cylinder with 0 mm3; bag top sits 1.9 mm below the rim with 0.75 mm side gap, so top-side pinching is not available and removal depends on pushing through the hole.",
+    "Holding the base while opening relies on a 5.6 mm band below the cap skirt with three 0.45 mm proud, 28 mm long ribs per long side; the pull tabs project 3 mm over 24 mm at z 11-15 mm.",
+    "Lid labels: five lines at 10 mm em (7.0 mm measured cap height, 28-78 mm wide, 10 mm line gaps), recessed 0.6 mm, read correctly from above (100% reference overlap unmirrored, 37-65% mirrored). 10 mm em meets the font rule em = 20 x line width at 0.5 mm lines and exceeds the 8 mm em two-bead target at 0.4 mm. Spine CONTACTS relief 7 mm on a 7.5 mm flat, 0.9 mm under the closed cap.",
+    "Print poses: base flat 15,818 mm2 on bed with no flat downward faces off the bed; lid outer face down 17,014 mm2, with 846 mm2 of 0.6 mm letter-pocket ceilings (stroke-width bridges) and 99 mm2 of flat tab underside at 6.4 mm (about 2.2 mm flat overhang after the 0.8 mm chamfer)."
+  ],
+  "limitations": [
+    "Rigid Boolean checks only; the snap is approximated by translating the detent regions outward. Insertion/release force, retention, fatigue, creep and printer tolerance are untested. The strain figures are first-order cantilever estimates, not FEA.",
+    "Bag gauges are rectangular boxes at the submitted 140 x 48 x 10.5 mm envelope; real bag folds, foam or paper compression, and rattle are not modelled.",
+    "Module dimensions are the two manufacturer examples the submission cites (not re-fetched here); the 5 mm gold band is a conservative assumption covering the DDR4 edge-finger field, modelled as a 1.2 mm PCB at mid-thickness.",
+    "Lid motion is sampled at discrete lifts, not a continuous swept volume. Finger access is a 19 mm cylinder probe; real hand comfort is untested.",
+    "Label legibility is judged against the font's embedded two-bead rule (em = 20 x line width, target 8 mm em at 0.4 mm lines); printed legibility is untested.",
+    "Render PNGs were not inspected by this reviewer. No printing, slicing or physical handling test has occurred."
+  ]
+}

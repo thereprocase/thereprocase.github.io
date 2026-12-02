@@ -1,0 +1,14 @@
+{
+  "verification_method": "None. Scored from the three submitted-geometry renders only, at the owner's direction (2026-12-01); no independent measured functional checks were run.",
+  "measured_results": [],
+  "screenshot_observations": [
+    "Assembly places 3 of 17 exported bins and omits the baseplate from assembly.json.",
+    "The 2x2 M4 bin appears half a grid pitch off its cells and against the neighbouring M4 nut/washer bin.",
+    "A small detached solid appears beside the M4 bin.",
+    "Bin labels are raised FillaPrint text and render legibly."
+  ],
+  "limitations": [
+    "Not measured: seating, collisions, withdrawal, stacking, label size, capacity. Observations are visual only.",
+    "A partial independent check was stopped before completion and is not used (reviews/ergo-gridfinity/partial-review-stopped/)."
+  ]
+}

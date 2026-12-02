@@ -1,0 +1,10 @@
+Completed the two-part mailer. It holds **two individually bagged desktop DDR4 sticks** up to 136 mm long, 34–43 mm high, and 9 mm thick. Each finished bag-and-padding pack must fit **140 × 46 × 12 mm**. The closed case measures **151.6 × 108 × 21.05 mm**.
+
+The lid slides in captive rails and locks with a thumb-release latch. Raised lands support the heatspreaders while leaving the gold contacts over a recess. Lengthwise paper slings lift the sticks out without prying.
+
+- **Tray:** [STEP](parts/tray.step) · [binary STL](parts/tray.stl)
+- **Lid:** [STEP](parts/lid.step) · [binary STL](parts/lid.stl)
+- [Parametric CAD source](make_mailer.py) · [Assembly transforms](assembly.json)
+- [Fit examples and packing instructions](README.md) · [Measured checks](CHECKS.md)
+
+The exported geometry passed checks for loading, contact clearance, latch engagement, and lid travel. Both meshes are watertight. **No physical test was performed:** before mailing RAM, verify latch feel and durability, bag clearance, and transit protection with dummy modules in the intended outer box.
