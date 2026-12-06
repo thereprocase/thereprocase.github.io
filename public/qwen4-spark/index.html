@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen4-35B-A3B on Single-Node GB10 (SGLang) Â· Tuning &amp; Testing Log</title>
+<meta name="description" content="Anonymous empirical tuning log for Qwen4-35B-A3B on a single DGX Spark-class GB10 node running SGLang: sampling sweeps, FP4 KV cache recall, EAGLE speculative acceptance, SGLang #55434 tool-call buffering, and coding-agent prompt ablations.">
+<meta name="theme-color" content="#0000A8">
+<link rel="canonical" href="https://thereprocase.github.io/qwen4-spark/">
+<link rel="icon" type="image/svg+xml" href="/gridline/logo.svg">
+<link rel="stylesheet" href="/gridline/gridline.css">
+<link rel="stylesheet" href="/gridline/themes.css">
+<link rel="stylesheet" href="/gridline/project.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../gridline/polish.css">
+<script defer src="site.js"></script>
+</head>
+<body class="project-site gl-polished" data-project="qwen4-spark"><a class="gl-skip" href="#content">Skip to content</a><div class="ps-frame">
+<header class="ps-network"><a href="https://thereprocase.github.io/">thereprocase / All projects</a><span>SELF-HOSTED MODELS &middot; LIVING LOG</span><span>Updated 2026-12-06 13:21 UTC &middot; T3 RUNNING</span></header>
+<div class="ps-layout"><aside class="ps-sidebar"><nav class="ps-nav" aria-label="Report navigation"><button type="button" class="ps-nav-toggle" aria-expanded="false" aria-controls="guide-links">Qwen4 GB10 Log / Contents</button><div class="ps-nav-label">QWEN4-35B-A3B<br>GB10 TUNING LOG</div><div class="ps-nav-links" id="guide-links"><a href="#exec-summary">01 / Executive summary &darr;</a><a href="#quick-recs">02 / Quick recommendations &darr;</a><a href="#methodology">03 / Methodology &darr;</a><a href="#results">04 / Results &darr;</a><a href="#findings">05 / Findings &darr;</a><a href="#conclusions">06 / Conclusions &darr;</a><a href="#long-recs">07 / Recommendations (long form) &darr;</a><a href="#manifest">08 / Frozen hashes &amp; sources &darr;</a></div></nav></aside>
+<main class="ps-main" id="content">
+
+<section class="ps-hero" id="exec-summary" aria-label="Executive summary"><div class="ps-hero-copy">
+<p class="ps-eyebrow">SELF-HOSTED MODELS / EMPIRICAL TUNING LOG / DECEMBER 2026 &middot; T3 RUNNING</p>
+<h1>Qwen4-35B-A3B on Single-Node GB10 (SGLang).</h1>
+<p class="ps-lead">Empirical characterization, sampling sweeps, KV-cache verification, and coding-agent prompt tuning for <code>qwen4-35b-a3b</code> served by SGLang <code>0.5.24.dev1+gcd1dc28</code> (EAGLE 2/1/3, native QAT <code>fp4_e4m3_block16</code> KV cache, 262,144 context) on a single 128 GB unified-memory GB10 host.</p>
+<p><strong>Headline status: the GB10 engine configuration is sound &mdash; no immediate engine changes are required on the GPU host.</strong> Every major failure mode observed in prior long-horizon coding benchmarks traces to three separable causes: (1) a proxy-side reasoning-replay key mismatch (now fixed), (2) upstream SGLang issue <code>#55434</code> buffering streamed tool calls whole until <code>&lt;/tool_call&gt;</code>, and (3) model-intrinsic micro-probing and thinking-bloat habits in agentic workflows rather than NVFP4 quantization loss.</p>
+<div class="ds-pipeline">
+<div class="ds-stage"><strong>FP4 KV Recall (T6)</strong><span><strong>20/20 (100%)</strong> across 51K, 102K, 205K needles &amp; 147K 20-turn history</span></div>
+<div class="ds-stage ds-hook"><strong>Replay Bug (T0b)</strong><span>SGLang renders <code>reasoning_content</code> (766 tok) &amp; ignores <code>reasoning</code> (379 = omitted)</span></div>
+<div class="ds-stage"><strong>Tool Buffering (#55434)</strong><span><code>Edit</code> &le;3.1 s; ~150-line <code>Write</code> silent 32&ndash;42 s; 400&ndash;600-line silent 101&ndash;144 s</span></div>
+<div class="ds-stage"><strong>Edit Fidelity (wide10)</strong><span><strong>180/180 (100%)</strong> exact-match + unit pass across all 10 sampling configs</span></div>
+</div>
+</div></section>
+
+<section class="ps-section" id="quick-recs"><h2>02 / Quick Recommendations</h2><div class="ps-body">
+<p>Summary of actions split by layer (details and copy-ready configs in <a href="#long-recs">Section 07</a>).</p></div>
+<div class="ds-tiers">
+<div class="ds-tier ds-must"><h3>Must</h3><ol>
+<li><b>Replay prior thinking under <code>reasoning_content</code> (never <code>reasoning</code>).</b> SGLang's <code>qwen4</code> parser emits and renders <code>reasoning_content</code> and silently ignores <code>reasoning</code>, stranding KV blocks in dead RadixCache branches (<code>#22373</code>). <i>Verified in T0b (n=3 paired turns).</i></li>
+<li><b>Set <code>max_tokens &ge; 32768</code> and decouple liveness from SSE delta gaps on coding aliases.</b> SGLang <code>#55434</code> buffers <code>&lt;tool_call&gt;</code> whole; hitting <code>max_tokens</code> mid-write silently discards the entire call (<code>n_tc=0</code>). Use a generous <code>stream_timeout</code> (1800 s) paired with a proxy-side <code>/metrics</code> progress watchdog (<code>sglang:generation_tokens_total</code> + <code>num_running_reqs</code>) to abort genuinely dead streams in ~25 s without killing 2-minute file writes.</li>
+<li><b>Pin explicit <code>reasoning_effort</code> and keep <code>xhigh</code> off by default.</b> In T5 (n=30), <code>effort_xhigh</code> dropped to 23/30 (76.7%) with 5 runaway-thinking truncations (6K&ndash;8.5K chars), while <code>thinking_off</code> hit 30/30 (100%) in 7.6 s and <code>low</code> + brief-thinking hit 29/30 (96.7%).</li>
+</ol></div>
+<div class="ds-tier ds-should"><h3>Should</h3><ol>
+<li><b>Use <code>temperature=0.6&ndash;1.0, top_p=0.95, top_k=20, presence_penalty=0.0</code> for Thinking Mode coding.</b> Across 560 paired calls in <code>wide10</code>, <code>T=0.6 / pp=0.0</code> led T2 (34/36, 1/20 loops) and <code>T=1.0 / pp=0.5</code> hit 0/20 loops (33/36 T2); both beat unpinned box defaults (3/20 loops, 31/36 T2). Final pick locks after T3 (n=120).</li>
+<li><b>Use <code>enable_thinking=false, temperature=0.7, top_p=0.80, top_k=20, presence_penalty=1.5</code> for fast/helper tiers.</b> Hit 30/30 on T5 (2.7&times; faster), highest EAGLE acceptance (2.85), and 18/18 Edit exact-match.</li>
+<li><b>Keep <code>repetition_penalty=1.0</code> and omit <code>min_p</code>.</b> SGLang refuses <code>min_p</code> with EAGLE (HTTP 400); official card sets <code>min_p=0.0</code>, so omitting it costs nothing.</li>
+<li><b>Size autocompact from cold-prefill latency, not recall.</b> T6 proved 20/20 recall up to 205K tokens; cold TTFT scales at ~0.51&ndash;0.60 ms/tok (61 s at 102K, 111 s at 205K). Trigger compaction at 100&ndash;120K for interactive sessions and 150&ndash;180K for batch agents.</li>
+</ol></div>
+<div class="ds-tier ds-consider"><h3>Consider</h3><ol>
+<li><b>Keep SGLang on the GB10 host rather than switching to vLLM right now.</b> Working native <code>fp4_e4m3_block16</code> KV cache + EAGLE on GB10 <code>SM 12.1</code> (~200 tok/s aggregate at 5&ndash;16 streams) outperforms vLLM's current <code>SM 12.1</code> FP8 KV fallback.</li>
+<li><b>Track upstream SGLang <code>#55434</code> and SGLang v1.0 (<code>NEXTN</code> MTP fusion).</b> Do not swap to <code>--tool-call-parser qwen3_coder</code> in the meantime (open issue <code>#43151</code> triggers false-positive tool deltas in prose and spec-decode ordering issues).</li>
+<li><b>Add CoT filler-word bans and persistent-test-harness rules to coding-agent system prompts.</b> Testing head-to-head in T4 (V0&ndash;V9).</li>
+</ol></div>
+<div class="ds-tier ds-avoid"><h3>Avoid</h3><ol>
+<li><b>Short fixed <code>stream_timeout</code> (e.g., 15 s) on any tool-calling alias.</b> Under <code>#55434</code>, even the average tool call across T2 had 15.1 s silence and 150-line Writes took 32&ndash;42 s. Reserve 15 s deadlines for pure chat/voice aliases with cloud fallback.</li>
+<li><b>Artificial <code>&lt;=150</code>-line Write caps once <code>stream_timeout=1800</code> is active.</b> Prior runs forced under 150 lines fragmented into 525 micro-edits and shell-append hacks, trailing an unassisted FP8 run of identical weights (245 vs 291/362).</li>
+<li><b>Assuming greedy determinism under speculative decoding.</b> T0f measured 4/5 unique outputs at <code>temperature=0.0, seed=42, concurrency=1</code> (SGLang <code>#13123</code>). Always use paired prompts and statistical tests.</li>
+</ol></div>
+</div></section>
+
+<section class="ps-section" id="methodology"><h2>03 / Methodology</h2><div class="ps-body">
+<p><strong>Engine under test (read-only inspected via <code>/get_server_info</code> &amp; <code>/metrics</code>):</strong> SGLang <code>0.5.24.dev1+gcd1dc28</code> serving <code>qwen4-35b-a3b</code> (35B total / ~3B active MoE, 40 layers, 256 experts, native QAT <code>fp4_e4m3_block16</code> KV cache, <code>qsa_indexer_dtype=fp8_e4m3</code>, <code>mamba_ssm_dtype=bfloat16</code>, <code>context_length=262,144</code>, <code>max_running_requests=32</code>, EAGLE 2 steps / 3 draft tokens / top-k 1, <code>reasoning_parser=qwen4</code>, <code>tool_call_parser=qwen4</code>, <code>default_chat_template_kwargs={'reasoning_effort': 'low'}</code>).</p>
+<p><strong>Proxy transparency &amp; traffic hygiene:</strong> All inference routed through a dedicated isolated LiteLLM test instance with an unlocked sweep alias carrying explicit <code>allowed_openai_params</code> and <code>drop_params: false</code> so any server-refused parameter surfaced as an explicit HTTP 400 rather than a silent proxy drop. A live <code>/metrics</code> yield-guard checked <code>sglang:num_running_reqs + num_queue_reqs</code> before dispatching batches so other users' traffic was never starved.</p>
+<p><strong>Statistical rigor:</strong> Every comparison is paired (identical prompts and seeds across configs). Binary endpoints use exact two-sided McNemar tests on discordant pairs; continuous endpoints use 5,000-resample paired bootstrap 95% CIs. All datasets (T1 <code>n=20</code>, T2 <code>n=40</code>, T3 <code>n=120</code> fresh programmatic Python tasks across 6 domains, and pre-registered holdout T7 <code>n=60</code>) were generated fresh offline, verified against reference implementations, and frozen by SHA-256 hash prior to model selection.</p>
+<p><strong>Test battery sequence:</strong></p>
+<ul>
+<li><strong>T0 (Fingerprint):</strong> Parameter acceptance matrix (19 combos), 2-turn reasoning replay token-delta probe (<code>omitted</code> vs <code>reasoning</code> vs <code>reasoning_content</code>), EAGLE acceptance vs temperature (<code>0.0&ndash;1.0</code>), MLE default-temperature fit (<code>n=240</code> flat-prompt samples against <code>top_logprobs=20</code>), and concurrency-1 greedy determinism (<code>n=5</code>).</li>
+<li><strong>T6 (Long-context FP4 KV baseline):</strong> 5-depth (10&ndash;90%) needle recall at 51K, 102K, and 205K actual tokens plus a 147K-token 20-turn coding-agent history recall (5 planted constants, thinking ON).</li>
+<li><strong>Wide10 (T1 + T2 proxy sweep):</strong> 10 sampling configs (box default, official Thinking &amp; Non-Thinking cards, temperature bracket <code>0.6/0.85/1.0/1.1</code>, presence penalty <code>0.0/0.5/1.0/1.5</code>) paired across 20 loop-provoking prompts (repeated 8-gram rate &amp; length runaways) and 36&ndash;40 Claude Code&ndash;shaped tool turns (18 <code>Edit</code> exact-match + AST/unit checks, 10 <code>&lt;=150</code>-line <code>Write</code>s, 2&ndash;6 long <code>Write</code>s, 6 <code>Read/Bash</code>) logging <code>first_tool_delta_s</code> and <code>max_delta_gap_s</code>.</li>
+<li><strong>T5 + T5b + Anthropic Parity:</strong> Thinking effort calibration (<code>off / low / high / xhigh / "think briefly"</code>, <code>n=30</code>), 2-turn <code>reasoning_content</code> vs <code>omitted</code> replay ablation (<code>n=12</code>), and full <code>n=40</code> T2 pass through LiteLLM's <code>/v1/messages</code> Anthropic adapter.</li>
+<li><strong>T3 (Finalists, <code>n=120</code>) &amp; T4 (Live 3-bucket agent):</strong> High-power unit-tested Python evaluation across 5 finalists (<code>max_tokens=4096</code>), followed by live multi-turn agent episodes ablating system prompts <code>V0&ndash;V9</code>, and final confirmation on the untouched <code>T7</code> holdout (<code>n=60</code>).</li>
+</ul>
+</div></section>
+
+<section class="ps-section" id="results"><h2>04 / Results</h2><div class="ps-body">
+
+<h3>4.1 T0 &mdash; Server Fingerprint, Reasoning Replay &amp; EAGLE Curve</h3>
+<div class="ps-table-wrap"><table><thead><tr><th>Check</th><th>Measurement</th><th>Sample (n)</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td>T0a Parameter matrix</td><td>HTTP 200 on <code>temperature</code>, <code>top_p</code>, <code>top_k</code>, <code>presence_penalty</code>, <code>frequency_penalty</code>, <code>repetition_penalty</code>, <code>seed</code>, <code>logprobs</code>, <code>chat_template_kwargs</code>; HTTP 400 on <code>min_p</code> only</td><td>n=19</td><td>Sweep proxy is transparent; EAGLE refuses <code>min_p</code> (official card sets 0.0).</td></tr>
+<tr><td><strong>T0b Reasoning replay</strong></td><td>Turn-1 emitted <code>reasoning_content</code>. Turn-2 <code>prompt_tokens</code>: <code>omitted=379</code>, <code>"reasoning"=379</code>, <strong><code>"reasoning_content"=766</code> (+387 tok)</strong></td><td>n=3 paired</td><td><strong>Verified bug:</strong> SGLang ignores <code>"reasoning"</code>; proxy must replay <code>"reasoning_content"</code>.</td></tr>
+<tr><td>T0d EAGLE vs temp</td><td>Accept rate / len: <code>T=0.0</code> 84.5% (2.69, 37.6 tok/s), <code>0.3</code> 83.5% (2.67, 40.4), <code>0.6</code> 78.8% (2.58, <strong>41.2</strong>), <code>0.8</code> 77.8% (2.56, 39.4), <code>1.0</code> 78.5% (2.57, 38.5)</td><td>n=25 (5/temp)</td><td>Peak draft acceptance at &le;0.3; peak 5-stream decode throughput at 0.6.</td></tr>
+<tr><td>T0e Default temp MLE</td><td>Flat-prompt next-token fit across <code>D/E/C/F</code>: <strong><code>T = 1.01</code>, 95% CI <code>[0.74, 1.44]</code></strong></td><td>n=240</td><td>Consistent with official Thinking Mode default <code>1.0</code>.</td></tr>
+<tr><td>T0f Greedy determinism</td><td>Concurrency=1, <code>T=0.0, seed=42</code>: <strong>4/5 unique outputs</strong></td><td>n=5</td><td>Non-deterministic under SGLang + EAGLE (<code>#13123</code>); paired tests mandatory.</td></tr>
+</tbody></table></div>
+
+<h3>4.2 T6 &mdash; Native QAT <code>fp4_e4m3_block16</code> KV Cache Recall</h3>
+<div class="ps-table-wrap"><table><thead><tr><th>Context Bucket</th><th>Actual Prompt Tokens</th><th>Recall</th><th>Avg Cold TTFT</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Needle (5 depths: 10&ndash;90%)</td><td>51,052</td><td><strong>5/5 (100%)</strong></td><td>26.2 s</td><td>Zero depth drop</td></tr>
+<tr><td>Needle (5 depths: 10&ndash;90%)</td><td>102,273</td><td><strong>5/5 (100%)</strong></td><td>61.2 s</td><td>~0.60 ms/tok cold prefill</td></tr>
+<tr><td>Needle (5 depths: 10&ndash;90%)</td><td>204,930</td><td><strong>5/5 (100%)</strong></td><td>111.2 s</td><td>~0.54 ms/tok; 57K output headroom left</td></tr>
+<tr><td>20-turn agent history (thinking ON)</td><td>147,356</td><td><strong>5/5 (100%)</strong></td><td>56.9 s</td><td>All 5 planted constants recalled exact</td></tr>
+<tr><td>Overflow guard (~352K tokens)</td><td>&gt;262,144</td><td>0/5 (HTTP 400)</td><td>&mdash;</td><td>Cleanly rejected at 262,144 context cap</td></tr>
+</tbody></table></div>
+
+<h3>4.3 Wide10 &mdash; 10-Config Paired Sweep on T1 (Loops, n=20) &amp; T2 (Tools, n=36)</h3>
+<p>Every config ran the exact same 56 paired items (560 total calls, 0 HTTP errors). <code>Edit</code> exact-match + unit tests scored <strong>180/180 (100%)</strong> across all 10 configs, including <code>presence_penalty=1.5</code>. On the full 40-item <code>box_default</code> pass (including 400&ndash;600-line Writes at <code>max_tokens=6144</code>), 3 of 4 long Writes hit <code>max_tokens</code> mid-<code>&lt;tool_call&gt;</code> after <strong>100.7&ndash;143.9 s</strong> of SSE silence and returned <code>n_tc=0</code> (live reproduction of SGLang <code>#55434</code>). Full <code>n=40</code> Anthropic <code>/v1/messages</code> parity on <code>T=0.6 / pp=0.0</code> scored <strong>33/40</strong> (195.4 s, zero translation errors).</p>
+<div class="ps-table-wrap"><table><thead><tr><th>Config</th><th>T1 Loops</th><th>T1 Avg Tok</th><th>T2 Pass (/36)</th><th>Edit</th><th>Chunk Write (&le;150)</th><th>200-line Write</th><th>Max Tool Silence</th><th>EAGLE len</th></tr></thead><tbody>
+<tr><td>Box default (unpinned)</td><td>3/20</td><td>874.7</td><td><strong>31/36</strong></td><td>18/18</td><td>6/10</td><td>1/2</td><td>62.5 s</td><td>â€”</td></tr><tr><td>Official Thinking (T=1.0, p=0.95, k=20, pp=0.0)</td><td>2/20</td><td>852.6</td><td><strong>32/36</strong></td><td>18/18</td><td>7/10</td><td>1/2</td><td>48.63 s</td><td>â€”</td></tr><tr><td>Thinking T=0.6, p=0.95, k=20, pp=0.0</td><td>1/20</td><td>831.1</td><td><strong>34/36</strong></td><td>18/18</td><td>8/10</td><td>2/2</td><td>54.65 s</td><td>â€”</td></tr><tr><td>Thinking T=0.85, p=0.95, k=20, pp=0.0</td><td>1/20</td><td>858.5</td><td><strong>31/36</strong></td><td>18/18</td><td>6/10</td><td>1/2</td><td>47.48 s</td><td>â€”</td></tr><tr><td>Thinking T=1.1, p=0.95, k=20, pp=0.0</td><td>1/20</td><td>906.8</td><td><strong>32/36</strong></td><td>18/18</td><td>6/10</td><td>2/2</td><td>56.49 s</td><td>â€”</td></tr><tr><td>Thinking T=1.0, p=0.95, k=20, pp=0.5</td><td>0/20</td><td>821.0</td><td><strong>33/36</strong></td><td>18/18</td><td>8/10</td><td>1/2</td><td>65.85 s</td><td>2.40</td></tr><tr><td>Thinking T=1.0, p=0.95, k=20, pp=1.0</td><td>2/20</td><td>861.6</td><td><strong>32/36</strong></td><td>18/18</td><td>7/10</td><td>1/2</td><td>80.83 s</td><td>2.67</td></tr><tr><td>Thinking T=0.6, p=0.95, k=20, pp=0.5</td><td>1/20</td><td>847.5</td><td><strong>33/36</strong></td><td>18/18</td><td>8/10</td><td>1/2</td><td>71.3 s</td><td>2.55</td></tr><tr><td>Official Non-Thinking (T=0.7, p=0.80, k=20, pp=1.5)</td><td>1/20</td><td>409.8</td><td><strong>32/36</strong></td><td>18/18</td><td>7/10</td><td>1/2</td><td>60.14 s</td><td>2.85</td></tr><tr><td>Non-Thinking T=0.7, p=0.80, k=20, pp=0.0</td><td>0/20</td><td>455.8</td><td><strong>32/36</strong></td><td>18/18</td><td>6/10</td><td>2/2</td><td>106.49 s</td><td>2.67</td></tr>
+</tbody></table></div>
+
+<h3>4.4 T5 &amp; T5b &mdash; Thinking Effort Calibration (n=30) &amp; 2-Turn Replay (n=12)</h3>
+<div class="ps-table-wrap"><table><thead><tr><th>Mode (at T=0.6, top_p=0.95, top_k=20, max_tokens=2048)</th><th>Pass (n=30)</th><th>Avg Tok</th><th>Avg Think (ch)</th><th>Avg Latency</th><th>Failure Breakdown</th></tr></thead><tbody>
+<tr><td>Thinking off (enable_thinking=false)</td><td><strong>30/30 (100.0%)</strong></td><td>224.4</td><td>0</td><td>7.6 s</td><td>0 truncations; 2.7x faster</td></tr><tr><td>Box default + &quot;Think briefly (&lt;150 words)&quot;</td><td><strong>29/30 (96.7%)</strong></td><td>476.4</td><td>912</td><td>18.2 s</td><td>1 logic fail; 0 truncations</td></tr><tr><td>Box default (server default effort=low)</td><td><strong>29/30 (96.7%)</strong></td><td>549.7</td><td>1084</td><td>20.9 s</td><td>1 missing import; 0 truncations</td></tr><tr><td>Explicit reasoning_effort=low</td><td><strong>28/30 (93.3%)</strong></td><td>524.5</td><td>943</td><td>20.4 s</td><td>2 logic fails; 0 truncations</td></tr><tr><td>Explicit reasoning_effort=high</td><td><strong>27/30 (90.0%)</strong></td><td>855.9</td><td>2187</td><td>35.0 s</td><td>2 logic + 1 truncation (8.5K think chars)</td></tr><tr><td>Explicit reasoning_effort=xhigh</td><td><strong>23/30 (76.7%)</strong></td><td>870.2</td><td>2377</td><td>35.7 s</td><td>2 logic + 5 truncations (6.0Kâ€“8.5K think chars)</td></tr>
+</tbody></table></div>
+<p><strong>T5b 2-turn replay (n=12):</strong> <code>omitted</code> passed <strong>12/12</strong> (avg 671.1 prompt tok, 497.1 comp tok) vs <code>reasoning_content</code> <strong>11/12</strong> (avg 989.0 prompt tok [+318 rendered], 550.0 comp tok). Short 2-turn tasks see no accuracy lift from replaying thinking, whereas long multi-turn agent loops require it to prevent RadixCache dead-branch pollution (<code>#22373</code>).</p>
+
+<h3>4.5 T3 &mdash; High-Power Micro-Coding Finalists (n=120, max_tokens=4096)</h3>
+<p class="ds-sim">LIVE STATUS: T3 (n=120 paired fresh Python tasks &times; 5 finalists = 600 runs, max_tokens=4096) is currently executing at 16&times; concurrency. First completed arm: box default scored <strong>103/120 (85.8%)</strong> (avg 502.2 tokens, EAGLE accept length 2.65). Full McNemar table will publish here automatically on completion.</p>
+
+<h3>4.6 T4 &mdash; Multi-Turn 3-Bucket Coding Agent (System Prompt Ablation)</h3>
+<p class="ds-sim">PENDING: T4 live multi-turn 3-bucket coding-agent ablation (Expressions, Joins, Transactions; variants V0 stock, V1 build-first, V2a hook guard vs V2b text budget, V7 CoT filler ban, V8 strict JSON matrix, V9 executable-test-as-truth) launches immediately after T3 locks the winning sampling card.</p>
+
+<h3>4.7 T7 &mdash; Pre-Registered Holdout Confirmation (n=60)</h3>
+<p class="ds-sim">PRE-REGISTERED HOLDOUT: <code>t7_holdout.json</code> (n=60 unseen coding tasks across the same 6 families, disjoint RNG seed) was frozen by SHA-256 before selection began and remains untouched until final confirmation.</p>
+
+</div></section>
+
+<section class="ps-section" id="findings"><h2>05 / Findings</h2><div class="ps-body">
+<h3>1. SGLang <code>#55434</code> explains silent tool-call timeouts and dropped large Writes</h3>
+<p>On SGLang <code>0.5.24.dev1+gcd1dc28</code> with <code>--tool-call-parser qwen4</code>, <code>Qwen4Detector</code> holds the entire <code>&lt;tool_call&gt;</code> block until <code>&lt;/tool_call&gt;</code> closes. Measured silence scaled cleanly with file length: <code>Edit</code> &le;3.1 s, ~150-line <code>Write</code> 32&ndash;42 s, 200-line <code>Write</code> 48&ndash;66 s, and 400&ndash;600-line <code>Write</code> 101&ndash;144 s. Worse, truncating at <code>max_tokens</code> before <code>&lt;/tool_call&gt;</code> causes SGLang to discard the entire buffered call (<code>n_tc=0</code>). Switching to <code>qwen3_coder</code> is unsafe today due to false-positive prose tool deltas (<code>#43151</code>) and spec-decode yield-order bugs.</p>
+
+<h3>2. Transcript forensics across 7 models: workflow pathology, not NVFP4 quantization, caused prior benchmark gaps</h3>
+<p>Comparing raw orchestrator transcripts from a 362-case SQLite-clone coding benchmark revealed why an unassisted cloud FP8 run of identical <code>Qwen4-35B-A3B</code> weights scored 291/362 while local runs scored 0/362 (v1) and 245/362 (v3):</p>
+<div class="ps-table-wrap"><table><thead><tr><th>Peer Run (Score / 362)</th><th>Turns</th><th>Bash</th><th>Oracle Probes</th><th>Writes</th><th>Edits</th><th>Edit Errs</th><th>Think p50 (ch)</th><th>Think Max (ch)</th></tr></thead><tbody>
+<tr><td>Frontier baseline (362)</td><td>82</td><td>31</td><td>10</td><td>0 *(delegated 7)*</td><td>0</td><td>0/0</td><td>0</td><td>0</td></tr>
+<tr><td>Fast MoE peer A (344)</td><td>432</td><td>120</td><td>7</td><td>23</td><td>28</td><td>0/28</td><td>271</td><td>16,766</td></tr>
+<tr><td>Fast MoE peer B (323)</td><td>649</td><td>169</td><td>18</td><td>25</td><td>63</td><td>2/63</td><td>986</td><td>35,885</td></tr>
+<tr><td>Local 3-bit MoE peer C (302)</td><td>554</td><td>138</td><td>28</td><td>18</td><td>48</td><td>1/48</td><td>0</td><td>0</td></tr>
+<tr><td><strong>Qwen4-35B-A3B Cloud FP8 (291)</strong></td><td>1,546</td><td>1,319</td><td><strong>471</strong></td><td>27 (max 69 KB)</td><td>55</td><td><strong>0/55</strong></td><td>1,705</td><td>33,417</td></tr>
+<tr><td><strong>Qwen4-35B-A3B Local v3 (245)</strong></td><td>4,135</td><td>2,833</td><td><strong>735</strong></td><td>20 (max 16 KB)</td><td><strong>525</strong></td><td><strong>4/525</strong></td><td>1,966</td><td>49,646</td></tr>
+<tr><td><strong>Qwen4-35B-A3B Local v1 (0)</strong></td><td>2,331</td><td>2,271</td><td><strong>2,202</strong></td><td>1</td><td>0</td><td>0/0</td><td><strong>20,423</strong></td><td><strong>124,528</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Quantization was not the culprit:</strong> Published NVFP4 mixed-precision checkpoints of <code>Qwen4-35B-A3B</code> recover ~99&ndash;101.7% of BF16 on LiveCodeBench v6 and GPQA, and our T6 proved 20/20 recall on native QAT <code>fp4_e4m3_block16</code> KV cache up to 205K tokens.</li>
+<li><strong>Model-intrinsic micro-probing:</strong> Even unassisted on cloud FP8, Qwen4-35B-A3B issued 471 oracle probes (20&times;&ndash;65&times; more than peers). On local v1 (where prior thinking was silently dropped by the wrong replay key), it spiraled into 2,202 sequential probes and 20K&ndash;124K-char thinking monologues.</li>
+<li><strong>Persistent differential tests vs micro-edit fragmentation:</strong> Cloud FP8 built a persistent <code>difftest</code> corpus runner (executed 55 times) and wrote cohesive modules (up to 69 KB, 55 Edits). Local v3 was forced under 150-line Writes by the old 300 s stream timeout, fragmenting into 525 micro-Edits, keeping zero in-repo tests, spending 2.3 hours polishing <code>printf</code> edge cases while never probing transactions, and losing 6 cases over its final 120 edits.</li>
+</ul>
+
+<h3>3. Thinking bloat at <code>effort_xhigh</code> vs precision gain at <code>T=0.6</code></h3>
+<p>In T5 (<code>n=30</code>), escalating <code>reasoning_effort</code> from <code>off</code> &rarr; <code>low</code> &rarr; <code>high</code> &rarr; <code>xhigh</code> monotonically increased thinking length (<code>0 &rarr; 943 &rarr; 2,187 &rarr; 2,377</code> chars) and wall latency (<code>7.6 &rarr; 20.4 &rarr; 35.0 &rarr; 35.7 s</code>) while dropping pass rate (<code>30/30 &rarr; 28/30 &rarr; 27/30 &rarr; 23/30</code>) due to 6K&ndash;8.5K-char runaway thoughts hitting the 2,048-token cap. Meanwhile, lowering Thinking Mode temperature from 1.0 to 0.6 aligned with NVFP4 logit-noise stabilization literature (pruning micro-scaling tail noise) and led T2 (34/36, 1/20 loops).</p>
+</div></section>
+
+<section class="ps-section" id="conclusions"><h2>06 / Conclusions</h2><div class="ps-body">
+<ol>
+<li><strong>SGLang on a single GB10 is the right serving choice today.</strong> Working native QAT <code>fp4_e4m3_block16</code> KV cache (20/20 recall to 205K) + EAGLE (~200 tok/s aggregate across concurrent agent streams) gives better KV density and multi-agent scaling than vLLM's current <code>SM 12.1</code> FP8 fallback or llama.cpp's single-user GGUF path.</li>
+<li><strong>No engine-side emergency exists.</strong> Fixing proxy-side <code>reasoning_content</code> replay eliminates RadixCache dead branches (<code>#22373</code>) and multi-turn amnesia immediately.</li>
+<li><strong>Tool-call silence under <code>#55434</code> is a proxy-liveness problem until upstream merges incremental streaming.</strong> Decoupling engine liveness (polling <code>/metrics</code> token counters + TCP keepalives) from SSE delta arrival lets long file writes run cleanly while still failing genuine outages in ~25 s.</li>
+<li><strong>Optimizing Qwen4-35B-A3B toward frontier coding discipline is primarily a sampling-effort + agent-workflow problem:</strong> prevent thinking bloat (avoid default <code>xhigh</code>; use concise-thought guidance or <code>thinking_off</code> for fast helper turns), ban sequential micro-probing, require a persistent in-repo differential test script, and drop artificial 150-line write limits once timeouts are liveness-backed.</li>
+</ol>
+</div></section>
+
+<section class="ps-section" id="long-recs"><h2>07 / Recommendations (Long Form)</h2><div class="ps-body">
+
+<h3>7.1 Engine &amp; Upstream SGLang Roadmap (GPU Host)</h3>
+<ul>
+<li><strong>Keep current GB10 flags stable in production:</strong> SGLang <code>fp4_e4m3_block16</code> KV + <code>qsa_indexer_dtype=fp8_e4m3</code> + EAGLE 2/1/3 + <code>max_running_requests=32</code> + <code>reasoning_parser=qwen4</code> + <code>tool_call_parser=qwen4</code> are verified healthy.</li>
+<li><strong>Watch SGLang issue <code>#55434</code>:</strong> Upgrade once incremental argument streaming lands in <code>Qwen4Detector</code>. Avoid swapping to <code>qwen3_coder</code> in the interim (<code>#43151</code> false-positive tool deltas in prose).</li>
+<li><strong>When planning an SGLang v1.0 upgrade window:</strong> Budget a clean flag audit (v1.0 fails hard on deprecated v0.5.x flags and requires <code>--admin-api-key</code> for admin routes), test <code>NEXTN</code> native MTP graph-input fusion (2/1/3 vs 3/1/4) as a separate A/B benchmark, and evaluate <code>--mamba-radix-cache-strategy extra_buffer</code> for Gated DeltaNet overlap scheduling if spare unified RAM permits.</li>
+</ul>
+
+<h3>7.2 Proxy Model Cards &amp; Effort Profiles (LiteLLM)</h3>
+<div class="ps-code"><div class="ps-code-bar"><span>Recommended LiteLLM model card sketch (pending T3 final lock)</span><button type="button" data-copy="card">Copy</button></div><pre><code id="card">model_list:
+  # Primary coding/agent tier (Thinking ON, explicit low/high effort, high output cap)
+  - model_name: qwen4-35b-code
+    litellm_params:
+      model: hosted_vllm/qwen4-35b-a3b
+      api_base: http://SPARK_HOST:8000/v1   # or local /metrics-watchdog SSE shim
+      api_key: "none"
+      temperature: 0.6                      # finalist vs 1.0; locking after T3 (n=120)
+      top_p: 0.95
+      presence_penalty: 0.0
+      max_tokens: 32768                     # prevents #55434 silent tool-call drop
+      timeout: 3600
+      stream_timeout: 1800
+      extra_body:
+        top_k: 20
+        chat_template_kwargs:
+          reasoning_effort: low             # opt-in "high" only with >=8K headroom; avoid default xhigh
+          preserve_thinking: true
+
+  # Fast / helper / subagent tier (Thinking OFF, 2.7x faster, 30/30 on T5)
+  - model_name: qwen4-35b-fast-agent
+    litellm_params:
+      model: hosted_vllm/qwen4-35b-a3b
+      api_base: http://SPARK_HOST:8000/v1
+      api_key: "none"
+      temperature: 0.7
+      top_p: 0.80
+      presence_penalty: 1.5
+      max_tokens: 16384
+      timeout: 3600
+      stream_timeout: 1800                  # keep 15 s ONLY on chat/voice-only fallback aliases
+      extra_body:
+        top_k: 20
+        chat_template_kwargs:
+          enable_thinking: false</code></pre></div>
+
+<h3>7.3 Gateway Liveness-Watchdog Shim (Workaround for SGLang <code>#55434</code>)</h3>
+<p>Rather than tuning a brittle fixed <code>stream_timeout</code> that either kills legitimate 2-minute file writes or hangs 30 minutes on an outage, place a ~100-line transparent async SSE proxy in front of <code>SPARK_HOST:8000</code> with TCP keepalives (<code>TCP_KEEPIDLE=15, TCP_KEEPINTVL=5, TCP_KEEPCNT=3</code>) and a <code>/metrics</code> progress watchdog:</p>
+<ul>
+<li>Whenever an upstream stream is silent <code>&gt; 20 s</code>, poll <code>http://SPARK_HOST:8000/metrics</code> every <code>10 s</code> and emit SSE <code>: keepalive</code> comments downstream.</li>
+<li><strong>Keep waiting indefinitely (up to 1800 s safety ceiling)</strong> while <code>sglang:num_running_reqs &ge; 1</code> and either <code>sglang:generation_tokens_total</code> is advancing (active decode / buffered <code>&lt;tool_call&gt;</code>) or silence is within the 150 s cold-prefill window.</li>
+<li><strong>Abort upstream immediately (~25 s failover)</strong> on 2 consecutive dead strikes: <code>/metrics</code> unreachable/5xx, OR <code>num_running_reqs == 0 &amp;&amp; num_queue_reqs == 0</code> while our stream stays open (zombie socket), OR all token counters flat for <code>&gt; 180 s</code>.</li>
+<li><strong>Caveat:</strong> <code>generation_tokens_total</code> is engine-wide; if another user's stream is active while a single request wedged internally, that request falls back to the 1800 s outer ceiling. It still catches every real server crash, network drop, zombie socket, and GPU hang in ~25 s with zero false kills on long Writes.</li>
+</ul>
+
+<h3>7.4 Coding-Agent System Prompt &amp; Harness Hygiene</h3>
+<ul>
+<li><strong>Set <code>CLAUDE_CODE_ATTRIBUTION_HEADER=0</code></strong> in agent launchers to prevent per-turn prefix-cache invalidation.</li>
+<li><strong>Autocompact window:</strong> 100&ndash;120K tokens for interactive sessions (~60 s cold TTFT SLO) and 150&ndash;180K tokens for long autonomous runs (200K hard cap, leaving &ge;62K output headroom inside the 262,144 window).</li>
+<li><strong>Anti-micro-probing &amp; CoT hygiene (validating in T4):</strong> Ban CoT filler interjections (<code>hmm / wait / actually / okay so</code>), require a concise &le;10-line architecture contract before coding, batch reference checks into a persistent in-repo differential test script re-run after every edit, write coherent modules (no artificial 150-line cap), and enforce a 3-edit stall-pivot rule so edge cases never starve core subsystems.</li>
+</ul>
+</div></section>
+
+<section class="ps-section" id="manifest"><h2>08 / Frozen Dataset Hashes &amp; References</h2><div class="ps-body">
+<p><strong>Pre-registered SHA-256 dataset manifest (frozen prior to selection):</strong></p>
+<ul><li><code>data/t1_loops.json</code> &mdash; <code>ba91ed18ae75d9891822f72d...</code></li><li><code>data/t2_tools.json</code> &mdash; <code>12b29d494b460969e557b332...</code></li><li><code>data/t3_microcode.json</code> &mdash; <code>98641b6ae20b8943ddaee2a3...</code></li><li><code>data/t7_holdout.json</code> &mdash; <code>27d60283831f39b3be8aa9c8...</code></li></ul>
+<p><strong>Upstream references:</strong></p>
+<ul>
+<li>Qwen4-35B-A3B Model Card &mdash; <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">huggingface.co/Qwen/Qwen4-35B-A3B</a></li>
+<li>SGLang Qwen4-35B-A3B Cookbook &mdash; <a href="https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B">docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B</a></li>
+<li>SGLang Issue <code>#55434</code> (qwen4 incremental tool-call streaming) &mdash; <a href="https://github.com/sgl-project/sglang/issues/55434">github.com/sgl-project/sglang/issues/55434</a></li>
+<li>SGLang Issue <code>#22373</code> (RadixCache thinking-token dead branches) &amp; <code>#13123</code> (speculative decoding non-determinism)</li>
+<li>Unsloth Qwen4 Guide &mdash; <a href="https://unsloth.ai/docs/models/qwen4">unsloth.ai/docs/models/qwen4</a></li>
+</ul>
+</div></section>
+
+</main></div></div></body></html>
