@@ -63,13 +63,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'dell-5560-wall-mount', name: 'Precision 5560 laptop wall mount', category: 'hardware',
-    keywords: ['laptop', 'wall mount', 'dell', 'precision 5560', 'cfd', 'cooling', 'duct', 'step', 'stl', 'cable'],
-    summary: 'Minimalist M1 and ducted Rev H: two approaches to mounting and cooling a closed laptop.',
-    description: 'Download the models and inspect the assembly, retention and cable-routing guides. The current Rev H D4 update repairs the fan-cover sockets. CFD startup evidence includes methods and limitations alongside the flow videos.',
+    keywords: ['laptop', 'wall mount', 'dell', 'precision 5560', 'cfd', 'cooling', 'duct', 'step', 'stl', 'cable', 'two-up', 'two-banger'],
+    summary: 'Minimalist M1, ducted Rev H and a Two-Up stack: three approaches to mounting and cooling closed laptops.',
+    description: 'Download the models and inspect the assembly, retention and cable-routing guides. The current Rev H D4 update repairs the fan-cover sockets. The Two-Up stack holds two 5560s on one shared plenum: 38 parts, a 15 degree tilt and a 260 mm pitch, all measured from the native model. CFD startup evidence includes methods and limitations alongside the flow videos.',
     status: 'Engineering prototypes · physical fit, retention and cooling qualification remain',
-    highlights: ['Minimalist and ducted designs with downloadable CAD.', 'Print orientation, fit allowances, cable routing and assembly details.', 'CFD videos and probe histories with explicit model limitations.'],
+    highlights: ['Minimalist, ducted and two-up designs with downloadable CAD.', 'Print orientation, fit allowances, cable routing and assembly details.', 'Two-Up stack: 38 parts and 996.8 g of ASA, every part inside a 240 x 240 mm footprint.', 'CFD videos and probe histories with explicit model limitations.'],
     image: { src: '/media/projects/wall-mount.png', alt: 'Actual Rev H laptop wall mount CAD with the D4 duct socket correction' },
-    links: [{ label: 'Explore the designs', href: '/dell-5560-wall-mount/' }, { label: 'Print & assembly guide', href: '/dell-5560-wall-mount/minimalist-guide.html' }, { label: 'CFD startup evidence', href: '/dell-5560-wall-mount/simulation/revh-transient/' }],
+    links: [{ label: 'Explore the designs', href: '/dell-5560-wall-mount/' }, { label: 'Two-Up stack: two 5560s on one plenum', href: '/dell-5560-wall-mount/two-up/' }, { label: 'Print & assembly guide', href: '/dell-5560-wall-mount/minimalist-guide.html' }, { label: 'CFD startup evidence', href: '/dell-5560-wall-mount/simulation/revh-transient/' }],
   },
   {
     slug: 'fillaprint', name: 'Fillaprint', category: 'fonts-methods',
