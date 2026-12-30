@@ -19,6 +19,7 @@ visual cues. See
 | Agent collaboration | [Trio / nth](https://thereprocase.github.io/projects/trio/), [Lord of the Code](https://thereprocase.github.io/projects/lord-of-the-code/) |
 | CAD tools | [Fillaprint](https://thereprocase.github.io/fillaprint/) |
 | Developer tools | [Claude Code status line](https://thereprocase.github.io/claude-statusline/) |
+| Flight simulator | [Airports and agent skills](https://thereprocase.github.io/flightsim/) |
 | Home automation | [Bambu Bridge](https://thereprocase.github.io/bambu-bridge/) |
 
 The index itself is linked in the footer.
@@ -50,6 +51,12 @@ reproducible STL fallback bundle and add its checksum to that record.
 
 Review the page's numerical claims and print instructions before advancing the
 source revision. Preserve original scientific scales and qualification limits.
+
+## Flight simulator page
+
+`public/flightsim/` is a standalone static page for the KMVL and KPBG scenery and the
+MSFS agent skills. The published copy lives at `docs/flightsim/`. Update both copies
+together. Versions, license lines and the skill table follow the three source repositories.
 
 ## P1S squash-ball foot
 
