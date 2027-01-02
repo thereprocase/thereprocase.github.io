@@ -1,39 +1,84 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flight simulator airports and agent skills · thereprocase</title>
-<meta name="description" content="Morrisville-Stowe (KMVL) and Plattsburgh (KPBG) scenery for Microsoft Flight Simulator 2024, and the agent skills used to build it.">
+<title>Flight Simulator scenery, model libraries and agent skills · thereprocase</title>
+<meta name="description" content="Explore four MSFS 2024 model libraries, scenery for KMVL and KPBG, and 20 agent skills for airport development.">
 <link rel="canonical" href="https://thereprocase.github.io/flightsim/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico">
 <link rel="stylesheet" href="/gridline/gridline.css">
 <style>
 :root{--gl-edge:16px;--gl-space:20px}body{font-family:var(--gl-font)}main{max-width:1600px;margin:auto;padding:clamp(12px,3vw,36px)}h1{font-size:clamp(25px,4vw,42px);line-height:1.15;margin:12px 0}p+p{margin-top:12px}.intro{max-width:850px;margin:22px 0}.intro p{max-width:70ch}section{margin:0 0 24px;scroll-margin-top:15px}.pad{padding:20px}.pad p,.pad li{max-width:75ch}.pad ul{padding-left:20px;margin:12px 0}li{margin:8px 0}.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--gl-rule);border-bottom:1px solid var(--gl-rule)}.shots figure{margin:0;background:#fff}.shots img{display:block;width:100%;height:auto}.caption{padding:10px 12px;font-size:13px}.note{background:var(--gl-attention);padding:16px;border-left:4px solid var(--gl-amber);margin:16px 0}.links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}.download{border:1px solid var(--gl-rule);background:#fff;color:var(--gl-blue);padding:9px 12px;text-decoration:underline}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--gl-soft-rule)}th{background:var(--gl-light)}code{font-family:var(--gl-mono);font-size:.9em}.gl-menu a{min-height:40px}@media(max-width:700px){.shots{grid-template-columns:1fr}.pad{padding:14px}.gl-pane-title{flex-wrap:wrap}table.skills,.skills tbody,.skills tr,.skills td{display:block}.skills thead{display:none}.skills td{border:0;padding:3px 14px}.skills tr{border-bottom:1px solid var(--gl-soft-rule);padding:8px 0}code{overflow-wrap:anywhere}}
+
+.gl-menu{display:flex;flex-wrap:wrap;height:auto}
+.library-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--gl-rule);gap:1px}
+.library-grid article{background:white;display:flex;flex-direction:column;min-width:0}
+.library-grid figure{margin:0}
+.library-grid img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.library-grid figcaption{font:12px/1.4 var(--gl-mono);padding:9px 15px;background:var(--gl-light);border-bottom:1px solid var(--gl-soft-rule)}
+.library-grid h3{font-size:21px;line-height:1.2;margin:16px 16px 8px}
+.library-grid p{line-height:1.46;margin:0 16px 18px;font-size:16px}
+.library-grid .repo{display:block;margin:auto 16px 16px;font:600 14px/1.45 var(--gl-mono);overflow-wrap:anywhere;text-underline-offset:3px}
+.library-grid a:focus-visible{outline:3px solid var(--gl-blue);outline-offset:-3px}
+.library-grid figure a{display:block}
+@media(max-width:1100px){.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.library-grid{grid-template-columns:1fr}.gl-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}.gl-menu a{padding-inline:3px;justify-content:center;text-align:center}.gl-pane-title{gap:5px}}
 </style>
 <link rel="stylesheet" href="/gridline/polish.css"></head><body class="gl-polished gl-legacy">
 <header class="gl-titlebar"><a class="gl-brand" href="/">THEREPROCASE</a><span class="gl-state">FLIGHT SIMULATOR</span></header>
-<nav class="gl-menu" aria-label="Page navigation"><a href="/">Projects</a><a href="#kmvl">KMVL</a><a href="#kpbg">KPBG</a><a href="#skills">Agent skills</a><a href="#license">License</a></nav>
+<nav class="gl-menu" aria-label="Page navigation"><a href="/">Projects</a><a href="#libraries">Model libraries</a><a href="#kmvl">KMVL</a><a href="#kpbg">KPBG</a><a href="#skills">Agent skills</a><a href="#license">License</a></nav>
 <main>
-<div class="intro"><p class="gl-kicker">MICROSOFT FLIGHT SIMULATOR 2024 · WORK IN PROGRESS</p><h1>Two airports, and the agent skills used to build them.</h1>
-<p>Scenery for Morrisville-Stowe State Airport in Vermont and the passenger terminal at Plattsburgh International Airport in New York. Sources are public, with the build tools. The working methods are collected as skills for coding agents.</p></div>
+<div class="intro"><p class="gl-kicker">FLIGHT SIMULATOR / PROJECTS</p><h1>Airports and scenery tools for MSFS 2024</h1>
+Fly into Morrisville-Stowe or Plattsburgh. Building your own airport? Explore four model libraries and the agent skills used to make the scenery.</p></div>
 
-<section class="gl-pane" id="kmvl"><div class="gl-pane-title"><h2>01 / KMVL MORRISVILLE-STOWE</h2><span>0.6.0 · PRE-RELEASE</span></div>
+<section class="gl-pane" id="libraries" aria-labelledby="library-heading">
+<div class="gl-pane-title"><h2 id="library-heading">01 / MODEL LIBRARIES</h2><span>4 REPOSITORIES · GITHUB</span></div>
+<div class="library-grid">
+<article>
+<figure><a href="jetways.jpg"><img src="jetways.jpg" width="1280" height="800" alt="A telescoping jetway beside an airliner on the apron"></a><figcaption>Parked bridge · MSFS 2024</figcaption></figure>
+<h3>Passenger bridges</h3>
+<p>Choose from six animated jetways, including short bridges for tight stands and low pivots for smaller terminals.</p>
+<a class="repo" href="https://github.com/thereprocase/msfs-jetways">msfs-jetways ↗</a>
+</article>
+<article>
+<figure><a href="signs.jpg"><img src="signs.jpg" width="1280" height="800" alt="A yellow G location panel beside a red runway 1–19 panel"></a><figcaption>Taxiway G · MSFS 2024</figcaption></figure>
+<h3>Airfield signs</h3>
+<p>Edit a CSV to make runway and taxiway signs. Start with 93 panel designs and 12 road and boundary signs.</p>
+<a class="repo" href="https://github.com/thereprocase/msfs-signs">msfs-signs ↗</a>
+</article>
+<article>
+<figure><a href="lights.jpg"><img src="lights.jpg" width="1280" height="800" alt="Two amber runway guard lamps beside a row of blue taxiway lights"></a><figcaption>Runway guard lights · MSFS 2024</figcaption></figure>
+<h3>Lights and markers</h3>
+<p>Place alternating guard lights, blue taxiway lights, runway fixtures, snow markers and floodlight masts.</p>
+<a class="repo" href="https://github.com/thereprocase/msfs-lights">msfs-lights ↗</a>
+</article>
+<article>
+<figure><a href="equipment.jpg"><img src="equipment.jpg" width="1280" height="800" alt="An orange radar reflector and the antenna array above it"></a><figcaption>Radar assembly · offline render</figcaption></figure>
+<h3>Towers and radar</h3>
+<p>Build a rotating airport radar or a lattice radio tower with microwave dishes and obstruction lights.</p>
+<a class="repo" href="https://github.com/thereprocase/msfs-equipment">msfs-equipment ↗</a>
+</article>
+</div>
+<div class="pad"><p>Each repository includes source files, build instructions and checks for four levels of detail. The screenshots show the models in development scenery. The standalone libraries still need in-simulator testing.</p></div>
+</section>
+
+<section class="gl-pane" id="kmvl"><div class="gl-pane-title"><h2>02 / KMVL MORRISVILLE-STOWE</h2><span>0.6.0 · PRE-RELEASE</span></div>
 <div class="shots"><figure><a href="kmvl-final.jpg"><img src="kmvl-final.jpg" width="1600" height="850" loading="lazy" alt="Short final for Runway 19"></a><figcaption class="caption">Short final for Runway 19</figcaption></figure><figure><a href="kmvl-apron.jpg"><img src="kmvl-apron.jpg" width="1600" height="850" loading="lazy" alt="Parked on the main apron"></a><figcaption class="caption">Parked on the main apron</figcaption></figure><figure><a href="kmvl-vehicle-lot.jpg"><img src="kmvl-vehicle-lot.jpg" width="1600" height="850" loading="lazy" alt="Vehicle lot and terminal"></a><figcaption class="caption">Vehicle lot and terminal</figcaption></figure><figure><a href="kmvl-bales.jpg"><img src="kmvl-bales.jpg" width="1600" height="850" loading="lazy" alt="Wrapped bales and the farm"></a><figcaption class="caption">Wrapped bales and the farm</figcaption></figure></div>
 <div class="pad"><ul><li>Runway 01/19 with its own numbers, stripes, arrows and centerline dashes.</li><li>Taxiway A to the midfield entrance A2, two aprons, ten parking positions and the taxi graph.</li><li>Airport buildings, an open hangar, rotating beacon, wind circle, fuel island and Runway 19 PAPI.</li><li>The farm, roadside buildings, solar farm and wrapped bales along VT-100.</li></ul>
 <p class="note"><strong>Test build.</strong> It was checked from the simulator's development tools, not yet as an ordinary add-on. You can taxi through the hangar walls, and the Runway 19 PAPI guides about 37 ft over the displaced threshold; the published figure is 31 ft.</p>
 <div class="links"><a class="download" href="https://github.com/thereprocase/kmvl-morrisville-stowe/releases/tag/v0.6.0">Download 0.6.0</a><a class="download" href="https://github.com/thereprocase/kmvl-morrisville-stowe#install">Install steps</a><a class="download" href="https://github.com/thereprocase/kmvl-morrisville-stowe">Source</a><a class="download" href="https://github.com/thereprocase/kmvl-morrisville-stowe/issues">Report a problem</a></div></div></section>
 
-<section class="gl-pane" id="kpbg"><div class="gl-pane-title"><h2>02 / KPBG PLATTSBURGH TERMINAL</h2><span>0.2.1 · PRE-RELEASE</span></div>
+<section class="gl-pane" id="kpbg"><div class="gl-pane-title"><h2>03 / KPBG PLATTSBURGH TERMINAL</h2><span>0.2.1 · PRE-RELEASE</span></div>
 <div class="shots"><figure><a href="kpbg-gate3-day.jpg"><img src="kpbg-gate3-day.jpg" width="1600" height="1105" loading="lazy" alt="Gate 3 by day, in the simulator"></a><figcaption class="caption">Gate 3 by day, in the simulator</figcaption></figure><figure><a href="kpbg-landside-night.jpg"><img src="kpbg-landside-night.jpg" width="1600" height="1105" loading="lazy" alt="Landside at night, in the simulator"></a><figcaption class="caption">Landside at night, in the simulator</figcaption></figure></div>
 <div class="pad"><p>The passenger terminal, generated by Blender scripts: rebuilding runs the scripts, so every change is a change to text. The concourse is lit at night and dims between 02:00 and 04:00.</p>
 <div class="links"><a class="download" href="https://github.com/thereprocase/kpbg-terminal/releases/tag/v0.2.1">Download 0.2.1</a><a class="download" href="https://github.com/thereprocase/kpbg-terminal">Source and renders</a><a class="download" href="https://github.com/thereprocase/kpbg-terminal/issues">Report a problem</a></div></div></section>
 
-<section class="gl-pane" id="skills"><div class="gl-pane-title"><h2>03 / AGENT SKILLS FOR MSFS 2024</h2><span>0.6.1 · MIT · 20 SKILLS</span></div>
+<section class="gl-pane" id="skills"><div class="gl-pane-title"><h2>04 / AGENT SKILLS FOR MSFS 2024</h2><span>0.6.1 · MIT · 20 SKILLS</span></div>
 <div class="pad"><p>Field notes from one airport, one terminal model and one aircraft package, written for coding agents such as Claude Code, Codex and Antigravity. Each rule says whether it was observed, inferred or untested. Check the installed SDK documentation before relying on one.</p>
 <p>Each folder is one skill in plain Markdown. Copy the ones you want into your agent's skills directory.</p>
 <div class="links"><a class="download" href="https://github.com/thereprocase/msfs-agent-skills">Repository</a><a class="download" href="https://github.com/thereprocase/msfs-agent-skills#install">Install steps</a><a class="download" href="https://github.com/thereprocase/msfs-agent-skills/blob/main/CHANGELOG.md">Changelog</a></div></div>
 <div class="scroll"><table class="skills"><thead><tr><th>Skill</th><th>Use it when</th></tr></thead><tbody><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-scenery-standards"><code>msfs-scenery-standards</code></a></td><td>Accepting or reviewing any scenery work: the rules a zone must pass.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-devmode-live-build"><code>msfs-devmode-live-build</code></a></td><td>Building and looking at scenery in a running simulator through DevMode.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-ground-materials-and-patches"><code>msfs-ground-materials-and-patches</code></a></td><td>Authoring ground materials, aprons and patches over the aerial image.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-projected-mesh-decals"><code>msfs-projected-mesh-decals</code></a></td><td>Laying a unique, non-repeating picture or marking on the ground.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-terraforming"><code>msfs-terraforming</code></a></td><td>Changing terrain height: mounds, cuts, trenches, flattening.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-scripted-scenery-objects"><code>msfs-scripted-scenery-objects</code></a></td><td>Scenery that reacts to time, schedule or weather through behaviour code; lights switched by rule.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-imagery-georeferencing"><code>msfs-imagery-georeferencing</code></a></td><td>Registering outside imagery to the simulator&#x27;s own aerial image.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-data-sourcing"><code>msfs-data-sourcing</code></a></td><td>Finding and recording the sources a model or airfield is built from.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/blender-procedural-buildings"><code>blender-procedural-buildings</code></a></td><td>Modelling a building with a headless Blender script.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-weathering-and-textures"><code>msfs-weathering-and-textures</code></a></td><td>Texturing, breaking repetition, weathering and memory budgets.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-model-export-and-packaging"><code>msfs-model-export-and-packaging</code></a></td><td>Taking a model from glTF to a buildable scenery project.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-sim-automation-and-capture"><code>msfs-sim-automation-and-capture</code></a></td><td>Driving DevMode windows by script and taking repeatable camera captures.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-aerial-tiles"><code>msfs-aerial-tiles</code></a></td><td>Replacing part of the aerial image with custom tiles, or deciding not to.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-airport-data-and-taxi-graph"><code>msfs-airport-data-and-taxi-graph</code></a></td><td>Auditing an airport file and verifying taxi graph, parking, lights and paint.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-compiled-package-verification"><code>msfs-compiled-package-verification</code></a></td><td>Proving what the package tool wrote; finding parts or textures that vanished without an error.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-model-decals-and-layers"><code>msfs-model-decals-and-layers</code></a></td><td>Markings and dirt layers on a model: flicker, order, height, layers that change.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-aircraft-lights-and-glowing-parts"><code>msfs-aircraft-lights-and-glowing-parts</code></a></td><td>Lamps, dials and lit lettering that must glow, go dark or light their surroundings.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-model-viewer"><code>msfs-model-viewer</code></a></td><td>Inspecting source models offline, comparing views and measuring sections.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/msfs-release-checklist"><code>msfs-release-checklist</code></a></td><td>Turning a project into a release bundle and recording what it contains.</td></tr><tr><td><a href="https://github.com/thereprocase/msfs-agent-skills/tree/main/agent-collaboration-for-scenery"><code>agent-collaboration-for-scenery</code></a></td><td>Briefing another agent, reporting to the owner, publishing a repository.</td></tr></tbody></table></div></section>
 
-<section class="gl-pane" id="license"><div class="gl-pane-title"><h2>04 / LICENSE AND CREDITS</h2></div><div class="pad">
-<ul><li>KMVL: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Any non-commercial use, with credit to "Repro (thereprocase)" and a link.</li><li>KPBG: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The same, and a changed version keeps this license.</li><li>Agent skills: <a href="https://github.com/thereprocase/msfs-agent-skills/blob/main/LICENSE">MIT</a>. Any use, including commercial.</li></ul>
+<section class="gl-pane" id="license"><div class="gl-pane-title"><h2>05 / LICENSE AND CREDITS</h2></div><div class="pad">
+<ul><li>Model libraries use <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Credit Repro (@thereprocase), link to the repository and license, and indicate changes. Share adaptations under the same or a compatible license. Contributions are welcome.</li><li>KMVL: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Any non-commercial use, with credit to "Repro (thereprocase)" and a link.</li><li>KPBG: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The same, and a changed version keeps this license.</li><li>Agent skills: <a href="https://github.com/thereprocase/msfs-agent-skills/blob/main/LICENSE">MIT</a>. Any use, including commercial.</li></ul>
 <p>KMVL sources: FAA airport diagram and Chart Supplement, the Vermont Agency of Transportation airport layout plan, and Vermont Center for Geographic Information imagery (Public Domain with Attribution), color matched and blended.</p>
 <p>Not affiliated with Microsoft, Asobo Studio or either airport. For simulator use only, not for real navigation.</p></div></section>
 </main></body></html>
